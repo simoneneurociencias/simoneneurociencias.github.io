@@ -1823,3 +1823,4 @@ em{font-style:normal;color:var(--ouro)}
   .numeros-sobre .num span{font-size:min(.74rem,3.2vw)}
 }
 @media (min-width:641px){.numeros-sobre .num strong{font-size:clamp(1.6rem,2.4vw,2.1rem)}.numeros-sobre .num span{white-space:nowrap}.numeros-sobre .num{padding:0 22px}}
+.numeros-sobre .num{align-items:center;text-align:center}.numeros-sobre .num-l{flex-direction:column;align-items:center;gap:6px}.numeros-sobre .num span{text-align:center}@media (min-width:641px){.numeros-sobre .numeros-in{display:grid;grid-template-columns:repeat(3,1fr)}.numeros-sobre .num{padding:0 18px;gap:10px}.numeros-sobre .num span{white-space:normal}}
