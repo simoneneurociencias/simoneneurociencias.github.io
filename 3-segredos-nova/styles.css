@@ -1706,3 +1706,4 @@ em{font-style:normal;color:var(--ouro)}
   .decisao-fim .fim-card .cta-linha{margin-top:30px!important}
 }
 @media (max-width:640px){.decisao-fim .fim-card .ganhos-3.fim-linha{margin-top:40px!important}.decisao-fim .fim-card .frase-reset{margin-top:46px!important}}
+@media (max-width:640px){.tela-cel.decisao-t2.decisao-fim{min-height:0!important;height:auto!important;justify-content:flex-start!important;padding-top:26px!important;padding-bottom:30px!important}}
