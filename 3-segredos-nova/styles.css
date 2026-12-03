@@ -1842,3 +1842,17 @@ em{font-style:normal;color:var(--ouro)}
 @media (max-width:640px){.hero .sub.sub-hero2{font-size:min(.84rem,3.6vw)!important;line-height:1.36!important;margin-top:5px!important}.hero .pill-data{margin-bottom:0!important}.hero .btn-ring{margin-top:10px!important}}
 @media (max-width:640px){.hero-foto{min-height:calc(30vh - 20px)!important}}
 @media (min-width:641px){.hero .sub.sub-hero2{margin-left:0;margin-right:0;max-width:640px}}
+/* bases do método com uma frase cada (03/12, TR) */
+.metodo-bases{margin:auto auto 0;max-width:560px;text-align:left}
+.mbs-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mbs-lista li{padding-left:12px;border-left:2px solid rgba(217,183,116,.6);font-size:.92rem;line-height:1.42;color:var(--txt-2)}
+.mbs-lista b{display:block;font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#d9b774;margin-bottom:1px}
+.mbs-uniao{margin:10px 0 0;text-align:center;font-weight:600;font-size:.84rem;color:var(--txt)}
+@media (max-width:640px){.mbs-lista{gap:7px}.mbs-lista li{font-size:min(.8rem,3.4vw);line-height:1.36;padding-left:10px}.mbs-lista b{font-size:min(.7rem,3vw)}.mbs-uniao{margin-top:7px;font-size:min(.78rem,3.3vw)}}
+.metodo-tela-bases{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.4svh,34px)}
+.metodo-tela-bases .metodo-bases{margin:0 auto}
+.metodo-tela-bases .mbs-lista{gap:clamp(14px,2.6svh,22px)}
+.metodo-tela-bases .mbs-lista li{font-size:1rem;padding-left:14px}
+.metodo-tela-bases .mbs-lista b{font-size:.86rem;margin-bottom:3px}
+.metodo-tela-bases .mbs-uniao{margin-top:clamp(14px,2.6svh,24px);font-size:.95rem;display:table;margin-left:auto;margin-right:auto;padding:6px 16px;border:1px solid rgba(217,183,116,.6);border-radius:999px;background:#020f18;color:#e2c088}
+@media (max-width:640px){.metodo-tela-bases .mbs-lista li{font-size:min(.98rem,4.1vw)}.metodo-tela-bases .mbs-lista b{font-size:min(.8rem,3.4vw)}.metodo-tela-bases .mbs-uniao{font-size:min(.86rem,3.6vw)}}
