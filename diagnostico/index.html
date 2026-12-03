@@ -541,12 +541,12 @@
           <p class="bd-nota" id="s1n"></p>
         </div>
         <div class="bd-row" id="bd2">
-          <div class="lab"><span>Permissão (sustentar o crescimento)</span><span id="s2v">0% de 100%</span></div>
+          <div class="lab"><span>Autovalor (receber sem culpa)</span><span id="s2v">0% de 100%</span></div>
           <div class="bd-bar"><div class="bd-fill" id="s2f" style="width:0%"></div></div>
           <p class="bd-nota" id="s2n"></p>
         </div>
         <div class="bd-row" id="bd3">
-          <div class="lab"><span>Autovalor (cobrar o seu preço)</span><span id="s3v">0% de 100%</span></div>
+          <div class="lab"><span>Segurança (cobrar e sustentar)</span><span id="s3v">0% de 100%</span></div>
           <div class="bd-bar"><div class="bd-fill" id="s3f" style="width:0%"></div></div>
           <p class="bd-nota" id="s3n"></p>
         </div>
@@ -663,16 +663,17 @@
     { g: 1, t: "Dependo quase só de indicações para conseguir clientes." },
     { g: 1, t: "Tenho receio de parecer “comercial demais”." },
     { g: 1, t: "Sinto que mereço mais clientes do que consigo atrair." },
-    { g: 2, t: "Meu faturamento sobe e desce sem eu entender bem por quê." },
+    // 03/12/2026 (Simone): mesmas 12 frases, regrupadas para bater com os 3 Segredos.
+    { g: 2, t: "Sinto culpa depois de receber um valor alto." },
+    { g: 2, t: "Acho, no fundo, que cobrar caro é errado ou é egoísta." },
+    { g: 2, t: "Dou desconto sem o cliente nem pedir." },
     { g: 2, t: "Existe um valor que eu raramente ultrapasso." },
-    { g: 2, t: "Quando ganho mais, vem a ansiedade e a autossabotagem." },
-    { g: 2, t: "Procrastino justamente quando as coisas vão bem." },
     { g: 3, t: "Travo ou recuo na hora de dizer o preço." },
-    { g: 3, t: "Dou desconto sem o cliente nem pedir." },
-    { g: 3, t: "Sinto culpa depois de receber um valor alto." },
-    { g: 3, t: "Acho, no fundo, que cobrar caro é errado ou é egoísta." }
+    { g: 3, t: "Meu faturamento sobe e desce sem eu entender bem por quê." },
+    { g: 3, t: "Quando ganho mais, vem a ansiedade e a autossabotagem." },
+    { g: 3, t: "Procrastino justamente quando as coisas vão bem." }
   ];
-  const grupos = { 1: "Segredo 1 · Visibilidade", 2: "Segredo 2 · Permissão", 3: "Segredo 3 · Autovalor" };
+  const grupos = { 1: "Segredo 1 · Visibilidade", 2: "Segredo 2 · Autovalor", 3: "Segredo 3 · Segurança" };
   // Índice = intensidade da trava. Não existe resposta "zero trava":
   // a opção mais branda ("Um pouco") já vale 1 ponto, então o limite do índice
   // é 67% — ninguém sai ileso. Os cortes das faixas (33/60) respeitam isso.
@@ -746,7 +747,7 @@
     // dois eixos travados pedem os dois; eleger so o menor escondia o outro.
     // se nenhum estiver na faixa baixa, aponta o menor, para nunca ficar vazio.
     const CORTE_BAIXO = 33;
-    const eixos = [[s1, 'Visibilidade'], [s2, 'Permissão'], [s3, 'Autovalor']];
+    const eixos = [[s1, 'Visibilidade'], [s2, 'Autovalor'], [s3, 'Segurança']];
     const menor = Math.min(s1, s2, s3);
     let fragil = eixos.filter(e => e[0] <= CORTE_BAIXO);
     if (!fragil.length) fragil = eixos.filter(e => e[0] === menor);
@@ -763,15 +764,15 @@
       'n-medio': 'Você aparece quando dá, e some justamente nas semanas em que mais precisaria estar visível. Por isso o movimento nunca vira constante.',
       'n-alto':  'Você aparece com naturalidade e já é lembrança na cabeça de quem precisa. Aqui o ganho é ampliar o alcance.'
     },
-    'Permissão': {
-      'n-baixo': 'Toda vez que você cresce, alguma coisa em você desliga o motor: vem a ansiedade, a procrastinação, e tudo volta ao lugar de sempre. Não é falta de capacidade: é permissão.',
-      'n-medio': 'Você até chega a valores maiores, mas não se permite ficar neles. O melhor mês vira exceção, e o seguinte devolve você ao patamar antigo.',
-      'n-alto':  'Você recebe mais sem se sabotar e sustenta o que conquista. Aqui o ganho é subir de patamar sem culpa.'
-    },
     'Autovalor': {
-      'n-baixo': 'Você entrega muito mais do que cobra, e sente isso a cada atendimento. O preço sai menor do que vale, e o cansaço cobra a diferença.',
-      'n-medio': 'Você até diz o seu preço, mas hesita. E a hesitação aparece: é nela que o desconto nasce, antes mesmo de o cliente pedir.',
-      'n-alto':  'Você diz o seu preço sem pedir desculpas. Aqui o ganho é sustentar isso quando o valor subir.'
+      'n-baixo': 'Lá no fundo, cobrar bem ainda parece errado. Você entrega muito mais do que cobra, o desconto sai antes de o cliente pedir e, quando recebe um valor alto, vem a culpa.',
+      'n-medio': 'Você já cobra, mas existe um valor que raramente ultrapassa. Receber mais ainda pede uma justificativa, e é nela que o desconto nasce.',
+      'n-alto':  'Você reconhece o valor do que entrega e recebe sem culpa. Aqui o ganho é subir o seu valor sem precisar se justificar.'
+    },
+    'Segurança': {
+      'n-baixo': 'Na hora de dizer o preço, algo em você recua. E quando o mês é bom, vem a ansiedade e a procrastinação, e tudo volta ao lugar de sempre.',
+      'n-medio': 'Você até chega a meses melhores, mas não consegue ficar neles. O faturamento sobe e desce, e o melhor mês vira exceção.',
+      'n-alto':  'Você diz o seu preço com calma e sustenta o que conquista. Aqui o ganho é manter essa calma quando o valor subir.'
     }
   };
   // cor da barra de cada eixo. Quatro faixas, os mesmos cortes de palavra().
@@ -879,8 +880,10 @@
         indice: r.pct,
         faixa: r.faixa,
         visibilidade: r.s1,
-        previsibilidade: r.s2,
-        autovalor: r.s3,
+        // 03/12/2026: Segredo 2 virou Autovalor e o 3 Segurança. Cada número vai para a
+        // coluna do nome certo; "previsibilidade" (ex-Permissão) recebe a Segurança.
+        previsibilidade: r.s3,
+        autovalor: r.s2,
         // a partir de 60% nenhum eixo se destaca — grava o grau, mesmo texto
         // da pilula na tela, para planilha e resultado contarem a mesma coisa
         eixoFragil: r.pct >= 60 ? 'TRAVAS LEVES' : r.fragil,
@@ -927,8 +930,8 @@
 
     const eixos = [
       { v: r.s1, nome: 'Visibilidade',    val: 's1v', fill: 's1f', row: 'bd1', nota: 's1n' },
-      { v: r.s2, nome: 'Permissão',       val: 's2v', fill: 's2f', row: 'bd2', nota: 's2n' },
-      { v: r.s3, nome: 'Autovalor',       val: 's3v', fill: 's3f', row: 'bd3', nota: 's3n' }
+      { v: r.s2, nome: 'Autovalor',       val: 's2v', fill: 's2f', row: 'bd2', nota: 's2n' },
+      { v: r.s3, nome: 'Segurança',       val: 's3v', fill: 's3f', row: 'bd3', nota: 's3n' }
     ];
     const nomes = r.fragil ? r.fragil.split(' + ') : [];
     eixos.forEach(e => {
