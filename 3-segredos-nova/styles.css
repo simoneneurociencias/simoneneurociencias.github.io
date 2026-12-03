@@ -1810,3 +1810,4 @@ em{font-style:normal;color:var(--ouro)}
 @media (max-width:640px){.se-foto{width:calc(100% + 20px);margin-left:-10px;margin-right:-10px}}
 @media (prefers-reduced-motion:reduce){.se-foto img,.se-foto-luz{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 @media (min-width:641px){.se-foto{width:min(460px,100%)}}
+.sobre-evento .se-publico{color:#d9b774;text-transform:uppercase;letter-spacing:.03em}
