@@ -1811,3 +1811,15 @@ em{font-style:normal;color:var(--ouro)}
 @media (prefers-reduced-motion:reduce){.se-foto img,.se-foto-luz{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 @media (min-width:641px){.se-foto{width:min(460px,100%)}}
 .sobre-evento .se-publico{color:#d9b774;text-transform:uppercase;letter-spacing:.03em}
+/* 2ª dobra: data, duração e formato no modelo do ingresso (03/12) */
+.numeros-sobre{border:0;padding:clamp(14px,2.4svh,26px) 0 0;max-width:620px;margin:0 auto}
+.numeros-sobre .num{padding:0 26px}
+@media (max-width:640px){
+  .numeros-sobre .numeros-in{display:grid;grid-template-columns:repeat(3,1fr)}
+  .numeros-sobre .num{padding:0 6px;align-items:center;gap:6px;text-align:center}
+  .numeros-sobre .num-l{flex-direction:column;gap:3px}
+  .numeros-sobre .num-ic{width:24px;height:24px}
+  .numeros-sobre .num strong{font-size:min(1.35rem,5.6vw)}
+  .numeros-sobre .num span{font-size:min(.74rem,3.2vw)}
+}
+@media (min-width:641px){.numeros-sobre .num strong{font-size:clamp(1.6rem,2.4vw,2.1rem)}.numeros-sobre .num span{white-space:nowrap}.numeros-sobre .num{padding:0 22px}}
