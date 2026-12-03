@@ -1742,3 +1742,4 @@ em{font-style:normal;color:var(--ouro)}
 }
 @media (prefers-reduced-motion:reduce){.fo-placa,.fo-numeros li{transition:none;opacity:1;transform:none}.fo-reflexo,.fo-brilhos i,.faixa-ouro.vivo .fo-placa{animation:none}}
 .fo-numeros.fo-dois{grid-template-columns:repeat(2,1fr);max-width:380px}
+.sobre-lista{max-width:420px;margin:18px auto 0;border:1px solid rgba(185,145,91,.35);border-radius:14px;padding:14px 18px}
