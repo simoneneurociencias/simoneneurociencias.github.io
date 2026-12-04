@@ -1870,9 +1870,5 @@ html,body{overflow-x:clip!important;max-width:100%}
 @media (min-width:641px){.metodo-tela1{min-height:0!important;padding:64px 0 0!important;gap:18px!important}.metodo-tela-bases{padding-top:56px!important}}
 /* computador: menos vão entre as seções (04/12) */
 @media (min-width:641px){body>section.sec:not(.metodo):not(.sec-decisao){padding-top:64px!important;padding-bottom:32px!important}body>section.sec.metodo{padding-bottom:32px!important}}
-/* celular: menos vão entre as seções (04/12) */
-@media (max-width:640px){body>section.sec:not(.hero),body>section .tela-cel,body>section .metodo-tela1,body>section .metodo-tela2{min-height:0!important}
-body>section.sec:not(.hero):not(.metodo):not(.sec-decisao){padding-top:30px!important;padding-bottom:24px!important}
-.metodo-tela1{padding-top:30px!important}.metodo-tela-bases,.metodo-tela2{padding-top:36px!important}body>section.sec.metodo{padding-bottom:24px!important}}
 body>section.sec:not(.hero){overflow-x:clip!important;overflow-y:visible!important}
-@media (max-width:640px){body>section .etapas.tres{gap:22px!important;margin-top:24px!important}}
+@media (max-width:640px){body>section .tela-cel.metodo-tela-bases{min-height:0!important;padding-top:40px!important;padding-bottom:12px!important}}
