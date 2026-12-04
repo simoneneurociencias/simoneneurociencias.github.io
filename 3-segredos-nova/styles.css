@@ -1853,3 +1853,4 @@ em{font-style:normal;color:var(--ouro)}
 @media (max-width:640px){.metodo-tela-bases .mbs-lista li{font-size:min(.98rem,4.1vw)}.metodo-tela-bases .mbs-lista b{font-size:min(.8rem,3.4vw)}.metodo-tela-bases .mbs-uniao{font-size:min(.86rem,3.6vw)}}
 @media (max-width:640px){.metodo-tela1{gap:9px!important}}
 .etapas:not(.tres) .etapa p{line-height:1.6!important}
+.etapas:not(.tres) .etapa-num{color:rgba(185,145,91,.2)}
