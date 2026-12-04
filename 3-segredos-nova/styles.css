@@ -1875,3 +1875,4 @@ html,body{overflow-x:clip!important;max-width:100%}
 body>section.sec:not(.hero):not(.metodo):not(.sec-decisao){padding-top:30px!important;padding-bottom:24px!important}
 .metodo-tela1{padding-top:30px!important}.metodo-tela-bases,.metodo-tela2{padding-top:36px!important}body>section.sec.metodo{padding-bottom:24px!important}}
 body>section.sec:not(.hero){overflow-x:clip!important;overflow-y:visible!important}
+@media (max-width:640px){body>section .etapas.tres{gap:22px!important;margin-top:24px!important}}
