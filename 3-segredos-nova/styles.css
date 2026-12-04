@@ -504,7 +504,7 @@ em{font-style:normal;color:var(--ouro)}
 }
 /* texto do hero maior no celular, com respiro para a data e o botão (30/09) */
 @media (max-width:640px){
-  .hero .sub{font-size:min(1.08rem,2.55vh,4.4vw);line-height:1.45;margin-top:min(14px,1.8vh)}
+  .hero .sub{font-size:min(1.02rem,2.42vh,4.15vw);line-height:1.45;margin-top:min(14px,1.8vh)}
   .hero .btn-ring{margin-top:min(20px,2.6vh)}
   .pill-data{margin-bottom:min(4px,.6vh)}
 }
@@ -747,7 +747,7 @@ em{font-style:normal;color:var(--ouro)}
 /* 25/11 (10): no celular, todo texto de parágrafo/lista no mesmo tamanho do parágrafo do hero;
    listas mais juntas; "O que te impede..." cabe numa tela */
 @media (max-width:640px){
-  .sub-sec,.lado p,.lado li,.etapa p,.metodo-etapas p,.mp-apoio,.faq p{font-size:min(1.08rem,2.55vh,4.4vw)}
+  .sub-sec,.lado p,.lado li,.etapa p,.metodo-etapas p,.mp-apoio,.faq p{font-size:min(1.02rem,2.42vh,4.15vw)}
   .sub-sec,.lado p,.lado li,.etapa p,.metodo-etapas p,.faq p{line-height:1.4}
   .lado{padding-bottom:20px}
   .lado h3{padding:16px 20px 12px;margin-bottom:14px}
@@ -779,7 +779,7 @@ em{font-style:normal;color:var(--ouro)}
 @media (max-width:640px){
   .caixa-pergunta{padding:18px 18px;margin-top:16px}
   .caixa-pergunta .fecho{font-size:min(1.05rem,4.5vw)}
-  .caixa-pergunta .fecho span{font-size:min(1.08rem,2.55vh,4.4vw)}
+  .caixa-pergunta .fecho span{font-size:min(1.02rem,2.42vh,4.15vw)}
   .caixa-pergunta .sub-sec{margin-top:12px;padding-top:12px}
 }
 /* 25/11 (13): troca de seção marcada: filete dourado com brilho no topo + sombra suave de "virada de página" */
@@ -852,7 +852,7 @@ em{font-style:normal;color:var(--ouro)}
 /* 25/11 (23): chave não invade a 2ª linha; texto dos segredos no mesmo padrão dos outros cards */
 .chave-titulo{height:1.5em;margin:-.7em 0 0 .15em;vertical-align:baseline;transform:rotate(-8deg) translateY(-.05em)}
 .etapa .promessa{font-size:.98rem;color:var(--txt-2)}
-@media (max-width:640px){.etapas.tres .etapa .promessa{font-size:min(1.08rem,2.55vh,4.4vw)}}
+@media (max-width:640px){.etapas.tres .etapa .promessa{font-size:min(1.02rem,2.42vh,4.15vw)}}
 .chave-titulo{height:1.85em;margin:-1.05em 0 0 .2em}
 .chave-titulo{height:1.5em;margin:-.75em 0 0 .2em}
 /* 25/11 (24): 4 momentos: número pequeno ao lado do título, título menor, cards compactos */
@@ -1033,7 +1033,7 @@ em{font-style:normal;color:var(--ouro)}
   .conduz-t1{display:grid!important;grid-template-columns:132px 1fr;column-gap:14px;row-gap:10px;align-items:center}
   .conduz-t1 .simone-foto-cel{grid-column:1;grid-row:1 / span 2;width:132px;height:165px;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center 15%}
   .conduz-t1 h2{grid-column:2;grid-row:1;text-align:left!important;align-self:end}
-  .conduz-t1 .simone-cred{grid-column:2;grid-row:2;text-align:left!important;align-self:start;font-size:min(1.08rem,2.55vh,4.4vw)}
+  .conduz-t1 .simone-cred{grid-column:2;grid-row:2;text-align:left!important;align-self:start;font-size:min(1.02rem,2.42vh,4.15vw)}
   .conduz-t1 .simone-vidro,.conduz-t1 .livro{grid-column:1 / -1}
 }
 /* 26/11: fecho do preço discreto (não compete com a tela do método); tela do método abre com a logo maior */
@@ -1081,7 +1081,7 @@ em{font-style:normal;color:var(--ouro)}
   .titulo-conduz{margin:0!important}
   .simone-txt h2{font-size:min(1.05rem,4.5vw)!important;line-height:1.25}
   .conduz-t1 h2{grid-column:2;grid-row:1}
-  .conduz-t1 .simone-cred-lista{grid-column:2;grid-row:2;align-self:start;font-size:min(1.08rem,2.55vh,4.4vw)}
+  .conduz-t1 .simone-cred-lista{grid-column:2;grid-row:2;align-self:start;font-size:min(1.02rem,2.42vh,4.15vw)}
 }
 /* 26/11: Para quem é sem botão; caixas com respiro */
 @media (max-width:640px){
@@ -1103,7 +1103,7 @@ em{font-style:normal;color:var(--ouro)}
 .decisao-t2 .ganhos-3 li::before{content:counter(g,decimal-leading-zero);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ouro);background:#021a28;color:var(--ouro);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:.85rem;box-shadow:0 0 12px rgba(185,145,91,.35)}
 .decisao-t2 .ganhos-3 li strong{display:block;font-family:var(--display);font-weight:600;color:var(--txt);font-size:1.02rem;line-height:1.2;margin-bottom:2px}
 .decisao-t2 .fecho-final{text-transform:none;font-family:var(--texto);text-align:center}
-.decisao-t2 .fecho-final > span{display:block;font-weight:400;color:var(--txt-2);font-size:min(1.08rem,2.55vh,4.4vw);margin-bottom:6px}
+.decisao-t2 .fecho-final > span{display:block;font-weight:400;color:var(--txt-2);font-size:min(1.02rem,2.42vh,4.15vw);margin-bottom:6px}
 .decisao-t2 .fecho-final b{display:block;font-family:var(--display);font-weight:600;font-size:min(1.05rem,4.5vw);line-height:1.3}
 .decisao-t2 .frase-reset{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:center;font-family:var(--display);font-weight:600}
 .decisao-t2 .frase-reset > span{display:block;color:var(--txt);font-size:min(1.05rem,4.5vw);line-height:1.35}
@@ -1122,7 +1122,7 @@ em{font-style:normal;color:var(--ouro)}
 @media (max-width:640px){.decisao-t2 .ganhos-tit{font-size:min(1.28rem,5.4vw)}}
 /* 26/11: ajustes finos (para quem, ingresso, fim, rodapé) */
 .rodape-tit{font-family:var(--display);font-size:.8rem;letter-spacing:.06em;color:var(--ouro);opacity:.85;margin:0 0 10px}
-.decisao-t2 .fecho-final .ff-branco{font-family:var(--texto);font-weight:400;color:var(--txt-2);font-size:min(1.08rem,2.55vh,4.4vw);margin-bottom:6px}
+.decisao-t2 .fecho-final .ff-branco{font-family:var(--texto);font-weight:400;color:var(--txt-2);font-size:min(1.02rem,2.42vh,4.15vw);margin-bottom:6px}
 .decisao-t2 .frase-reset em{font-size:min(1.3rem,5.8vw)}
 @media (max-width:640px){
   .sub-uma-linha{white-space:nowrap;font-size:min(1.08rem,2.55vh,4.2vw)!important}
@@ -1735,7 +1735,7 @@ em{font-style:normal;color:var(--ouro)}
 .fo-brilhos i:nth-child(7){left:90%;animation-delay:.6s}.fo-brilhos i:nth-child(8){left:46%;animation-delay:6s}
 @keyframes foSobe{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-640px);opacity:0}}
 @media (max-width:640px){
-  .fo-corpo{font-size:min(1.08rem,2.55vh,4.4vw);margin-top:8px}
+  .fo-corpo{font-size:min(1.02rem,2.42vh,4.15vw);margin-top:8px}
   .fo-numeros{gap:6px}
   .fo-numeros strong{font-size:min(1.05rem,4.4vw)}
   .fo-numeros li>span{font-size:min(.72rem,3.2vw)}
@@ -1755,7 +1755,7 @@ em{font-style:normal;color:var(--ouro)}
 .se-anima{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .vivo .se-anima{opacity:1;transform:none}
 .vivo .se-anima.d1{transition-delay:.15s}.vivo .se-anima.d2{transition-delay:.3s}.vivo .se-anima.d3{transition-delay:.45s}
-@media (max-width:640px){.se-txt{font-size:min(1.08rem,2.55vh,4.4vw);margin-top:8px}.se-pills li{font-size:min(.8rem,3.4vw);padding:5px 11px}}
+@media (max-width:640px){.se-txt{font-size:min(1.02rem,2.42vh,4.15vw);margin-top:8px}.se-pills li{font-size:min(.8rem,3.4vw);padding:5px 11px}}
 
 /* 1 · ingresso dourado */
 .se-ticket{width:min(330px,88%);margin:0 auto;display:grid;grid-template-columns:1fr 92px;border-radius:16px;position:relative;
