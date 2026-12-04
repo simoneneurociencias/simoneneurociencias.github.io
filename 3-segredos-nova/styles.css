@@ -1852,3 +1852,4 @@ em{font-style:normal;color:var(--ouro)}
 .metodo-tela-bases .mbs-uniao{margin-top:clamp(14px,2.6svh,24px);font-size:.95rem;display:table;margin-left:auto;margin-right:auto;padding:6px 16px;border:1px solid rgba(217,183,116,.6);border-radius:999px;background:#020f18;color:#e2c088}
 @media (max-width:640px){.metodo-tela-bases .mbs-lista li{font-size:min(.98rem,4.1vw)}.metodo-tela-bases .mbs-lista b{font-size:min(.8rem,3.4vw)}.metodo-tela-bases .mbs-uniao{font-size:min(.86rem,3.6vw)}}
 @media (max-width:640px){.metodo-tela1{gap:9px!important}}
+.etapas:not(.tres) .etapa p{line-height:1.6!important}
