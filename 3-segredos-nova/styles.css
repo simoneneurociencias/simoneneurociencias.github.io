@@ -1854,3 +1854,6 @@ em{font-style:normal;color:var(--ouro)}
 @media (max-width:640px){.metodo-tela1{gap:9px!important}}
 .etapas:not(.tres) .etapa p{line-height:1.6!important}
 .etapas:not(.tres) .etapa-num{color:rgba(185,145,91,.2)}
+/* sem rolagem lateral no celular (04/12) */
+html,body{overflow-x:clip!important;max-width:100%}
+@media (max-width:640px){.ingresso-lista li{white-space:normal!important}.ingresso{max-width:100%;box-sizing:border-box}}
