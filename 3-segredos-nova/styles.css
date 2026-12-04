@@ -1860,3 +1860,9 @@ html,body{overflow-x:clip!important;max-width:100%}
 /* hero sobe; "Webinário" fica onde está (04/12) */
 .hero .h1-logo{margin-top:-22px!important}
 @media (max-width:640px){.hero .h1-logo{margin-top:-10px!important}}
+/* menos espaço entre decisão, final da jornada e o evento (04/12) */
+.sec-decisao .tela-cel.decisao-t1,.sec-decisao .tela-cel.decisao-t2{min-height:0!important}
+.sec-decisao .tela-cel.decisao-t1{padding-bottom:40px!important}
+.sec-decisao .tela-cel.decisao-t2{padding-top:24px!important;padding-bottom:40px!important}
+.sec.oferta{padding-top:64px!important}
+@media (max-width:640px){.sec-decisao .tela-cel.decisao-t1{padding-bottom:18px!important}.sec-decisao .tela-cel.decisao-t2{padding-top:12px!important;padding-bottom:16px!important}.sec.oferta{padding-top:30px!important}}
