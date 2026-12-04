@@ -1857,3 +1857,6 @@ em{font-style:normal;color:var(--ouro)}
 /* sem rolagem lateral no celular (04/12) */
 html,body{overflow-x:clip!important;max-width:100%}
 @media (max-width:640px){.ingresso-lista li{white-space:normal!important}.ingresso{max-width:100%;box-sizing:border-box}}
+/* hero sobe; "Webinário" fica onde está (04/12) */
+.hero .h1-logo{margin-top:-22px!important}
+@media (max-width:640px){.hero .h1-logo{margin-top:-10px!important}}
