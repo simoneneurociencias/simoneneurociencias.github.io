@@ -2009,3 +2009,14 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
   .sobre-evento .container{justify-content:space-evenly!important}
   .sobre-evento .titulo,.sobre-evento .sub-sec,.sobre-evento .se-vis,.sobre-evento .se-txt{margin-top:0!important;margin-bottom:0!important}
 }
+/* 05/12: "Esses bloqueios cobram um preço todo dia" cabe folgado numa tela do celular */
+@media (max-width:640px){
+  body>section.sec.sec-custo{padding-top:22px!important;padding-bottom:14px!important}
+  .sec-custo .container{justify-content:space-evenly!important}
+  .sec-custo .container>*{margin-top:0!important;margin-bottom:0!important}
+  .sec-custo .duas-colunas{gap:12px!important}
+  .sec-custo .lado h3{padding-top:8px!important;padding-bottom:8px!important}
+  .sec-custo .lado-lead{white-space:nowrap;font-size:min(.86rem,3.55vw)!important;margin-bottom:4px!important}
+  .sec-custo .lado ul li{padding-top:2px!important;padding-bottom:2px!important}
+  .sec-custo .fecho span{margin-bottom:2px}
+}
