@@ -1992,3 +1992,7 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
   .decisao-t1 .dec-fecho .ff-branco,.decisao-t1 .dec-fecho .ff-ouro{font-size:min(.9rem,3.7vw)!important}
 }
 @media (max-width:640px){body>section .tela-cel.decisao-t1{padding-bottom:8px!important}}
+/* 05/12: definição do método e título "De onde vem a força do método" um pouco menores */
+.metodo-tela1 .metodo-def{font-size:20px!important;line-height:1.45!important}
+.metodo-tela-bases .titulo{font-size:27px!important}
+@media (max-width:640px){.metodo-tela1 .metodo-def{font-size:13.5px!important}.metodo-tela-bases .titulo{font-size:17px!important}}
