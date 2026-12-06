@@ -2020,3 +2020,7 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
   .sec-custo .lado ul li{padding-top:2px!important;padding-bottom:2px!important}
   .sec-custo .fecho span{margin-bottom:2px}
 }
+/* 05/12: "Para quem é": público em destaque (dourado, maior) */
+.pq-sub{white-space:normal!important;font-size:1.12rem!important;line-height:1.4}
+.pq-sub .pq-pub{color:#d9b774;text-transform:uppercase;letter-spacing:.02em;font-size:1.1em}
+@media (max-width:640px){.pq-sub{font-size:min(1.06rem,4.4vw)!important}}
