@@ -1972,3 +1972,23 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 .sec-segredos .sub-sec{margin-top:8px!important}
 .sec-segredos .etapas.tres{margin-top:22px!important;gap:18px!important}
 @media (max-width:640px){body>section.sec.sec-segredos{padding-top:30px!important}.sec-segredos .etapas.tres{margin-top:20px!important;gap:24px!important}}
+/* 05/12: 3 segredos: envelopes distribuídos na altura da tela */
+@media (max-width:640px){
+  .sec-segredos .container{flex:1}
+  body>section.sec.sec-segredos{display:flex;flex-direction:column}
+  .sec-segredos .etapas.tres{flex:1;display:flex!important;flex-direction:column;justify-content:space-evenly;gap:12px!important;margin-top:8px!important}
+}
+/* 05/12: decisão menos entulhada: "O que você já tentou" no padrão dos títulos dos caminhos; fecho com letra única */
+.decisao-t1 .dec-antes{margin-top:22px!important}
+.decisao-t1 .dec-antes .ad-tit{font-family:var(--display);font-size:1.1rem!important;font-weight:700!important;text-transform:none!important;letter-spacing:normal!important}
+.decisao-t1 .dec-fecho{margin-top:20px!important}
+.decisao-t1 .dec-fecho .ff-branco,.decisao-t1 .dec-fecho .ff-ouro{font-family:var(--texto)!important;font-size:1.1rem!important;line-height:1.45!important;letter-spacing:0!important;white-space:normal!important}
+.decisao-t1 .dec-fecho .ff-branco{font-weight:400!important}
+.decisao-t1 .dec-fecho .ff-ouro{font-weight:700!important}
+@media (max-width:640px){
+  .decisao-t1 .dec-antes{margin-top:12px!important}
+  .decisao-t1 .dec-antes .ad-tit{font-size:min(.86rem,3.55vw)!important}
+  .decisao-t1 .dec-fecho{margin-top:14px!important}
+  .decisao-t1 .dec-fecho .ff-branco,.decisao-t1 .dec-fecho .ff-ouro{font-size:min(.9rem,3.7vw)!important}
+}
+@media (max-width:640px){body>section .tela-cel.decisao-t1{padding-bottom:8px!important}}
