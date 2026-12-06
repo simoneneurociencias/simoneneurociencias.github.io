@@ -1910,3 +1910,10 @@ body>section.sec.sobre-evento{padding-top:24px!important}
 body>section .tela-cel.metodo-tela-bases{min-height:0!important;padding-top:28px!important;padding-bottom:12px!important}
 .metodo-tela-bases .metodo-principio{width:100%;margin:clamp(6px,1.4svh,14px) auto 0!important;padding:24px 22px 22px}
 @media (max-width:640px){body>section .tela-cel.metodo-tela-bases{padding-top:22px!important}.metodo-tela-bases .metodo-principio{padding:20px 18px 18px}}
+/* 05/12: capa do envelope fechado = selo + "Toque para abrir" + "Segredo N" grande */
+.etapas.tres .carta{min-height:138px}
+.carta-selo{top:24%!important}
+.carta-dica{top:calc(24% + 26px)!important;bottom:auto!important;display:flex;flex-direction:column;align-items:center;gap:2px}
+.carta-dica small{font:700 12px var(--texto);letter-spacing:.08em;text-transform:uppercase;color:#f3d9a4}
+.carta-dica b{font:700 30px/1.1 var(--display);letter-spacing:.01em;color:#ffe3ac;text-shadow:0 2px 10px rgba(0,0,0,.7),0 0 18px rgba(217,183,116,.35)}
+@media (min-width:641px){.etapas.tres .carta{min-height:180px}.carta-dica b{font-size:34px}}

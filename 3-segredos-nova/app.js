@@ -188,7 +188,7 @@ var CHECKOUT_URL = 'https://chk.eduzz.com/797ZYA480E';
     [].slice.call(c.childNodes).forEach(function (no) { if (!(no.classList && no.classList.contains('etapa-num'))) papel.appendChild(no); });
     c.appendChild(papel);
     c.classList.add('carta', 'carta-' + n);
-    c.insertAdjacentHTML('beforeend', '<div class="carta-aba" role="button" tabindex="0" aria-label="Abrir o segredo ' + n + '"><span class="carta-selo"><i>0' + n + '</i></span></div><span class="carta-dica" aria-hidden="true">Toque no selo para abrir o segredo ' + n + '</span>');
+    c.insertAdjacentHTML('beforeend', '<div class="carta-aba" role="button" tabindex="0" aria-label="Abrir o segredo ' + n + '"><span class="carta-selo"><i>0' + n + '</i></span></div><span class="carta-dica" aria-hidden="true"><small>Toque para abrir</small><b>Segredo ' + n + '</b></span>');
     function abrir() {
       c.classList.add('aberta'); c.classList.remove('proxima');
       var prox = cartas.filter(function (x) { return !x.classList.contains('aberta'); })[0];
