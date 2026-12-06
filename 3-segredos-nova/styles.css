@@ -1947,3 +1947,11 @@ body>section .tela-cel.metodo-tela-bases{min-height:0!important;padding-top:28px
 @media (max-width:640px){.oferta .ingresso{margin-top:20px!important}}
 .decisao-t2{position:relative;isolation:isolate}
 .decisao-t2::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:linear-gradient(180deg,#0c3150 0%,#072238 45%,#03141f 100%);border-top:1px solid rgba(217,183,116,.25)}
+/* 05/12: sobre o evento compacto, tudo sobe (título perto do topo, público colado no título) */
+body>section.sec.sobre-evento{justify-content:flex-start!important}
+.sobre-evento .container{display:flex;flex-direction:column;justify-content:flex-start!important;gap:0!important}
+.sobre-evento .container>*{margin-top:0!important;margin-bottom:0!important}
+.sobre-evento .titulo{margin-bottom:6px!important}
+.sobre-evento .se-vis{margin-top:14px!important}
+.sobre-evento .se-txt{margin-top:12px!important}
+@media (max-width:640px){body>section.sec.sobre-evento{padding-top:18px!important;padding-bottom:34px!important;min-height:0!important}.sobre-evento .se-vis{margin-top:10px!important}.sobre-evento .se-txt{margin-top:8px!important}}
