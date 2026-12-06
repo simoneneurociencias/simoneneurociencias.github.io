@@ -1902,3 +1902,11 @@ body>section.faixa-ouro.fo-bloco{min-height:0!important;padding:84px 0 28px!impo
 .bf-ic{display:block;width:44px;height:44px;margin:0 auto;filter:drop-shadow(0 0 6px rgba(243,220,168,.35))}
 .bf-ic.bf-neur{width:86px;height:54px;margin-top:-4px;margin-bottom:-6px}
 @media (min-width:641px){.bf-ic{width:52px;height:52px}.bf-ic.bf-neur{width:110px;height:68px}}
+/* 05/12: sobre o evento mais perto da hero; público maior; método: bases logo após a definição, caixa no fim */
+body>section.sec.sobre-evento{padding-top:24px!important}
+@media (max-width:640px){body>section.sec.sobre-evento{padding-top:14px!important}}
+.sobre-evento .se-publico{font-size:1.14em;letter-spacing:.02em}
+.metodo-tela1{min-height:0!important;padding-bottom:0!important}
+body>section .tela-cel.metodo-tela-bases{min-height:0!important;padding-top:28px!important;padding-bottom:12px!important}
+.metodo-tela-bases .metodo-principio{width:100%;margin:clamp(6px,1.4svh,14px) auto 0!important;padding:24px 22px 22px}
+@media (max-width:640px){body>section .tela-cel.metodo-tela-bases{padding-top:22px!important}.metodo-tela-bases .metodo-principio{padding:20px 18px 18px}}
