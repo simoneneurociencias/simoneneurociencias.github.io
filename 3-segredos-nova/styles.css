@@ -2003,3 +2003,9 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
   .sobre-evento .se-vis{margin-top:14px!important}
   .sobre-evento .se-txt{margin-top:12px!important;margin-bottom:0!important}
 }
+/* 05/12 (3): sobre o evento = tela inteira ao rolar (lvh), com os 4 blocos distribuídos por igual (sem vão no fim) */
+@media (max-width:640px){
+  body>section.sec.sobre-evento{min-height:100lvh!important;padding-top:22px!important;padding-bottom:22px!important}
+  .sobre-evento .container{justify-content:space-evenly!important}
+  .sobre-evento .titulo,.sobre-evento .sub-sec,.sobre-evento .se-vis,.sobre-evento .se-txt{margin-top:0!important;margin-bottom:0!important}
+}
