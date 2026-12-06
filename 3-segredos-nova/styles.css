@@ -1954,4 +1954,21 @@ body>section.sec.sobre-evento{justify-content:flex-start!important}
 .sobre-evento .titulo{margin-bottom:6px!important}
 .sobre-evento .se-vis{margin-top:14px!important}
 .sobre-evento .se-txt{margin-top:12px!important}
-@media (max-width:640px){body>section.sec.sobre-evento{padding-top:18px!important;padding-bottom:34px!important;min-height:0!important}.sobre-evento .se-vis{margin-top:10px!important}.sobre-evento .se-txt{margin-top:8px!important}}
+@media (max-width:640px){body>section.sec.sobre-evento{padding-top:18px!important;padding-bottom:18px!important}.sobre-evento .se-vis{margin-top:10px!important}.sobre-evento .se-txt{margin-top:8px!important}}
+/* 05/12: uma tela por borda, sem espiar a próxima: hero = tela inteira com as barras (svh); seções = tela inteira (lvh) */
+@media (max-width:640px){
+  .hero{min-height:100svh!important;height:100svh!important}
+  .sec:not(.metodo):not(.sec-decisao):not(.fo-bloco){min-height:100lvh!important}
+  body>section.sec.sobre-evento{display:flex;flex-direction:column}
+  .sobre-evento .container{flex:1}
+  .sobre-evento .se-vis{margin-top:auto!important}
+  .sobre-evento .se-txt{margin-bottom:auto!important}
+}
+@media (max-width:640px){.metodo-tela2{min-height:100lvh!important}}
+/* 05/12: 3 segredos: título, subtítulo e envelopes juntos no alto; mais espaço entre os envelopes */
+body>section.sec.sec-segredos{justify-content:flex-start!important}
+.sec-segredos .container{display:flex;flex-direction:column;justify-content:flex-start!important;gap:0!important}
+.sec-segredos .container>*{margin-top:0!important;margin-bottom:0!important}
+.sec-segredos .sub-sec{margin-top:8px!important}
+.sec-segredos .etapas.tres{margin-top:22px!important;gap:18px!important}
+@media (max-width:640px){body>section.sec.sec-segredos{padding-top:30px!important}.sec-segredos .etapas.tres{margin-top:20px!important;gap:24px!important}}
