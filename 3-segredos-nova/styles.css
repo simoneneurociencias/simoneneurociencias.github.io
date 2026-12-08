@@ -2032,3 +2032,6 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 @media (max-width:640px){.pq-sub + .duas-colunas{gap:8px!important}.pq-sub + .duas-colunas + .cta-meio{margin-top:8px}}
 @media (max-width:640px){.pq-sub + .duas-colunas{margin-top:12px!important}}
 @media (max-width:640px){.pq-sub + .duas-colunas .lado{padding-bottom:6px!important}}
+/* 08/12: botão dos 3 Segredos mais afastado dos envelopes */
+.sec-segredos .etapas.tres + .cta-meio{margin-top:48px!important}
+@media (max-width:640px){.sec-segredos .etapas.tres + .cta-meio{margin-top:28px!important}}
