@@ -2029,3 +2029,6 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 @media (max-width:640px){.cta-meio{margin-top:12px}}
 @media (max-width:640px){.etapas:not(.tres) + .virada-mov{margin-top:8px}.virada-mov + .cta-meio{margin-top:8px}}
 @media (max-width:640px){.diferente:not(.sec-segredos) .etapas.mov-pronto{gap:12px!important}}
+@media (max-width:640px){.pq-sub + .duas-colunas{gap:8px!important}.pq-sub + .duas-colunas + .cta-meio{margin-top:8px}}
+@media (max-width:640px){.pq-sub + .duas-colunas{margin-top:12px!important}}
+@media (max-width:640px){.pq-sub + .duas-colunas .lado{padding-bottom:6px!important}}
