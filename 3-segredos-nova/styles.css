@@ -2024,3 +2024,8 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 .pq-sub{white-space:normal!important;font-size:1.12rem!important;line-height:1.4}
 .pq-sub .pq-pub{color:#d9b774;text-transform:uppercase;letter-spacing:.02em;font-size:1.1em}
 @media (max-width:640px){.pq-sub{font-size:min(1.06rem,4.4vw)!important}}
+/* 08/12: botões de compra no meio da página (levam para a Eduzz) */
+.cta-meio{margin-top:28px}
+@media (max-width:640px){.cta-meio{margin-top:12px}}
+@media (max-width:640px){.etapas:not(.tres) + .virada-mov{margin-top:8px}.virada-mov + .cta-meio{margin-top:8px}}
+@media (max-width:640px){.diferente:not(.sec-segredos) .etapas.mov-pronto{gap:12px!important}}
