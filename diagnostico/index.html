@@ -546,7 +546,7 @@
           <p class="bd-nota" id="s2n"></p>
         </div>
         <div class="bd-row" id="bd3">
-          <div class="lab"><span>Segurança (cobrar e sustentar)</span><span id="s3v">0% de 100%</span></div>
+          <div class="lab"><span>Prosperidade (cobrar e sustentar)</span><span id="s3v">0% de 100%</span></div>
           <div class="bd-bar"><div class="bd-fill" id="s3f" style="width:0%"></div></div>
           <p class="bd-nota" id="s3n"></p>
         </div>
@@ -557,19 +557,19 @@
       <div class="faixa profundo" id="fx-profundo">
         <div>
           <h3>Termostato baixo</h3>
-          <p>A maior parte do seu potencial está travada. A trava é profunda: crenças antigas associam prosperar a perigo ou a perder a essência, e o seu sistema protege você mantendo tudo exatamente onde está. Sem um trabalho consistente no subconsciente, o padrão se repete, e é exatamente isso que pode ser reescrito.</p>
+          <p>A maior parte do seu potencial está bloqueada. O bloqueio é profundo: crenças antigas associam prosperar a perigo ou a perder a essência, e o seu sistema protege você mantendo tudo exatamente onde está. Sem um trabalho consistente no subconsciente, o padrão se repete, e é exatamente isso que pode ser reescrito.</p>
         </div>
       </div>
       <div class="faixa moderado" id="fx-moderado">
         <div>
           <h3>Termostato moderado</h3>
-          <p>Boa parte do seu potencial está disponível, mas some nos momentos-chave (cobrar, aparecer, manter consistência), e é justamente onde o resultado se decide. Estratégia sozinha não basta: você precisa subir o ponto do seu termostato interno para destravar e, principalmente, sustentar o que conquista.</p>
+          <p>Boa parte do seu potencial está disponível, mas some nos momentos-chave (cobrar, aparecer, manter consistência), e é justamente onde o resultado se decide. Estratégia sozinha não basta: você precisa subir o ponto do seu termostato interno para desbloquear e, principalmente, sustentar o que conquista.</p>
         </div>
       </div>
       <div class="faixa leve" id="fx-leve">
         <div>
           <h3>Termostato alto</h3>
-          <p>Você já tem uma relação saudável com valor e visibilidade. O que trava é pontual: ajustes de posicionamento, consistência e prática de cobrança resolvem boa parte. Seu maior ganho é refinar o que já funciona e ousar um pouco mais.</p>
+          <p>Você já tem uma relação saudável com valor e visibilidade. O que bloqueia é pontual: ajustes de posicionamento, consistência e prática de cobrança resolvem boa parte. Seu maior ganho é refinar o que já funciona e ousar um pouco mais.</p>
         </div>
       </div>
     </div>
@@ -668,12 +668,12 @@
     { g: 2, t: "Acho, no fundo, que cobrar caro é errado ou é egoísta." },
     { g: 2, t: "Dou desconto sem o cliente nem pedir." },
     { g: 2, t: "Existe um valor que eu raramente ultrapasso." },
-    { g: 3, t: "Travo ou recuo na hora de dizer o preço." },
+    { g: 3, t: "Hesito ou recuo na hora de dizer o preço." },
     { g: 3, t: "Meu faturamento sobe e desce sem eu entender bem por quê." },
     { g: 3, t: "Quando ganho mais, vem a ansiedade e a autossabotagem." },
     { g: 3, t: "Procrastino justamente quando as coisas vão bem." }
   ];
-  const grupos = { 1: "Segredo 1 · Visibilidade", 2: "Segredo 2 · Autovalor", 3: "Segredo 3 · Segurança" };
+  const grupos = { 1: "Segredo 1 · Visibilidade", 2: "Segredo 2 · Autovalor", 3: "Segredo 3 · Prosperidade" };
   // Índice = intensidade da trava. Não existe resposta "zero trava":
   // a opção mais branda ("Um pouco") já vale 1 ponto, então o limite do índice
   // é 67% — ninguém sai ileso. Os cortes das faixas (33/60) respeitam isso.
@@ -742,12 +742,12 @@
     const pct = Math.max(PISO, Math.round((MAX_TOTAL - b) / MAX_TOTAL * 100));
     const s1 = pctEixo(b1), s2 = pctEixo(b2), s3 = pctEixo(b3);
     let faixa;
-    if (pct <= 33) faixa = 'Travado'; else if (pct <= 59) faixa = 'Moderado'; else faixa = 'Livre';
+    if (pct <= 33) faixa = 'Bloqueado'; else if (pct <= 59) faixa = 'Moderado'; else faixa = 'Livre';
     // foco de recalibragem: TODO eixo em faixa baixa entra, nao so o pior.
     // dois eixos travados pedem os dois; eleger so o menor escondia o outro.
     // se nenhum estiver na faixa baixa, aponta o menor, para nunca ficar vazio.
     const CORTE_BAIXO = 33;
-    const eixos = [[s1, 'Visibilidade'], [s2, 'Autovalor'], [s3, 'Segurança']];
+    const eixos = [[s1, 'Visibilidade'], [s2, 'Autovalor'], [s3, 'Prosperidade']];
     const menor = Math.min(s1, s2, s3);
     let fragil = eixos.filter(e => e[0] <= CORTE_BAIXO);
     if (!fragil.length) fragil = eixos.filter(e => e[0] === menor);
@@ -769,7 +769,7 @@
       'n-medio': 'Você já cobra, mas existe um valor que raramente ultrapassa. Receber mais ainda pede uma justificativa, e é nela que o desconto nasce.',
       'n-alto':  'Você reconhece o valor do que entrega e recebe sem culpa. Aqui o ganho é subir o seu valor sem precisar se justificar.'
     },
-    'Segurança': {
+    'Prosperidade': {
       'n-baixo': 'Na hora de dizer o preço, algo em você recua. E quando o mês é bom, vem a ansiedade e a procrastinação, e tudo volta ao lugar de sempre.',
       'n-medio': 'Você até chega a meses melhores, mas não consegue ficar neles. O faturamento sobe e desce, e o melhor mês vira exceção.',
       'n-alto':  'Você diz o seu preço com calma e sustenta o que conquista. Aqui o ganho é manter essa calma quando o valor subir.'
@@ -886,7 +886,7 @@
         autovalor: r.s2,
         // a partir de 60% nenhum eixo se destaca — grava o grau, mesmo texto
         // da pilula na tela, para planilha e resultado contarem a mesma coisa
-        eixoFragil: r.pct >= 60 ? 'TRAVAS LEVES' : r.fragil,
+        eixoFragil: r.pct >= 60 ? 'BLOQUEIOS LEVES' : r.fragil,
         // as respostas frase a frase não são enviadas: ela não quer guardá-las
         data: new Date().toISOString()
       })
@@ -914,10 +914,10 @@
       desc = 'O seu termostato te puxa de volta a cada avanço. Enquanto esse ponto não subir, nenhuma estratégia se sustenta.';
     } else if (r.pct <= 59) {
       fxId = 'fx-moderado';
-      desc = 'Os outros ' + (100 - r.pct) + '% somem na hora de cobrar, aparecer e sustentar resultados. Enquanto o ponto não subir, a trava volta.';
+      desc = 'Os outros ' + (100 - r.pct) + '% somem na hora de cobrar, aparecer e sustentar resultados. Enquanto o ponto não subir, o bloqueio volta.';
     } else {
       fxId = 'fx-leve';
-      desc = 'A base é saudável e o que trava é pontual. Com posicionamento mais claro e mais ousadia na cobrança, você destrava os ' + (100 - r.pct) + '% que faltam.';
+      desc = 'A base é saudável e o que bloqueia é pontual. Com posicionamento mais claro e mais ousadia na cobrança, você desbloqueia os ' + (100 - r.pct) + '% que faltam.';
     }
 
     const grau = document.getElementById('resGrau');
@@ -931,7 +931,7 @@
     const eixos = [
       { v: r.s1, nome: 'Visibilidade',    val: 's1v', fill: 's1f', row: 'bd1', nota: 's1n' },
       { v: r.s2, nome: 'Autovalor',       val: 's2v', fill: 's2f', row: 'bd2', nota: 's2n' },
-      { v: r.s3, nome: 'Segurança',       val: 's3v', fill: 's3f', row: 'bd3', nota: 's3n' }
+      { v: r.s3, nome: 'Prosperidade',    val: 's3v', fill: 's3f', row: 'bd3', nota: 's3n' }
     ];
     const nomes = r.fragil ? r.fragil.split(' + ') : [];
     eixos.forEach(e => {
@@ -949,7 +949,7 @@
     if (r.pct >= 60) {
       // potencial destravado: nao ha uma trava a eleger, mas dizer "sem
       // travas" contradiria as respostas — ela marcou "um pouco" em todas
-      tag = 'Suas travas são <strong>leves</strong>';
+      tag = 'Seus bloqueios são <strong>leves</strong>';
     } else if (nomes.length === 3) {
       tag = 'Foco de Recalibragem · <strong>OS 3 EIXOS</strong>';
     } else {
@@ -1006,16 +1006,16 @@
       'fx-leve': {
         titulo: 'Você tem uma base forte. Bora dar o <em>próximo salto</em>?',
         texto: 'Seu índice está alto, e esse é justamente o momento de ousar mais.',
-        destaque: 'Na sua consulta diagnóstica, a gente mapeia a trava que ainda existe e traça o caminho para você subir de nível.'
+        destaque: 'Na sua consulta diagnóstica, a gente mapeia o bloqueio que ainda existe e traça o caminho para você subir de nível.'
       },
       'fx-moderado': {
-        titulo: 'Você está a <em>um passo</em> de destravar.',
+        titulo: 'Você está a <em>um passo</em> de desbloquear.',
         texto: 'Parte do seu potencial já responde, mas some justamente quando mais importa, e isso tem solução.',
-        destaque: 'Na sua consulta diagnóstica, a gente identifica o que faz a sua mente travar e o que precisa mudar para o crescimento se sustentar.'
+        destaque: 'Na sua consulta diagnóstica, a gente identifica o que bloqueia a sua mente e o que precisa mudar para o crescimento se sustentar.'
       },
       'fx-profundo': {
         titulo: 'Esse padrão <em>pode ser reescrito</em>, e você não precisa fazer isso por conta própria.',
-        texto: 'A maior parte do seu potencial está travada, e a trava é profunda: nenhuma estratégia se sustenta sem trabalhar a raiz.',
+        texto: 'A maior parte do seu potencial está bloqueada, e o bloqueio é profundo: nenhuma estratégia se sustenta sem trabalhar a raiz.',
         destaque: 'Na sua consulta diagnóstica, a gente olha o seu caso a fundo e define o primeiro passo para reverter isso.'
       }
     };
