@@ -11,10 +11,24 @@ var CHECKOUT_URL = 'https://chk.eduzz.com/797ZYA480E';
     origem = (q.get('origem') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
   } catch (e) {}
 
+  // ?u= (Simone 13/12/2026): id de quem veio do teste RESET no Instagram. Ao tocar no botão
+  // de compra, a página avisa o robô, e essa pessoa não recebe a mensagem do dia seguinte.
+  var u = '';
+  try {
+    u = (new URLSearchParams(location.search).get('u') || sessionStorage.getItem('reset_u') || '').replace(/[^0-9]/g, '').slice(0, 25);
+    if (u) sessionStorage.setItem('reset_u', u);
+  } catch (e) {}
+
   if (CHECKOUT_URL) {
     var destino = CHECKOUT_URL;
     if (origem) destino += (destino.indexOf('?') > -1 ? '&' : '?') + 'utm_source=' + encodeURIComponent(origem);
-    document.querySelectorAll('.js-cta').forEach(function (a) { a.href = destino; });
+    document.querySelectorAll('.js-cta').forEach(function (a) {
+      a.href = destino;
+      if (u) a.addEventListener('click', function () {
+        var aviso = 'https://instagram-automacao.simonecarneiro.workers.dev/clique-eduzz?u=' + u;
+        try { if (!(navigator.sendBeacon && navigator.sendBeacon(aviso))) fetch(aviso, { mode: 'no-cors', keepalive: true }); } catch (e) {}
+      });
+    });
   }
 
   // Seções entram ao rolar
