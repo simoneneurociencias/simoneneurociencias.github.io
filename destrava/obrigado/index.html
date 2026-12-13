@@ -131,5 +131,19 @@
   <p>© 2026 Simone Carneiro · Todos os direitos reservados</p>
 </footer>
 
+<script>
+// Pixel da compra (Simone 13/12/2026): quem veio do teste RESET no Instagram trouxe o id dele
+// pela página dos 3 Segredos. Aqui, depois de pagar, avisamos o robô: essa pessoa comprou e não
+// recebe mais mensagem de venda. Nenhum dado da compra sai daqui, só o id do Instagram.
+(function () {
+  try {
+    var u = (localStorage.getItem('reset_u') || sessionStorage.getItem('reset_u') || '').replace(/[^0-9]/g, '').slice(0, 25);
+    if (!u) return;
+    var aviso = 'https://instagram-automacao.simonecarneiro.workers.dev/comprou?u=' + u;
+    if (!(navigator.sendBeacon && navigator.sendBeacon(aviso))) fetch(aviso, { mode: 'no-cors', keepalive: true });
+    localStorage.removeItem('reset_u'); sessionStorage.removeItem('reset_u');
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

@@ -15,13 +15,16 @@ var CHECKOUT_URL = 'https://chk.eduzz.com/797ZYA480E';
   // de compra, a página avisa o robô, e essa pessoa não recebe a mensagem do dia seguinte.
   var u = '';
   try {
-    u = (new URLSearchParams(location.search).get('u') || sessionStorage.getItem('reset_u') || '').replace(/[^0-9]/g, '').slice(0, 25);
-    if (u) sessionStorage.setItem('reset_u', u);
+    u = (new URLSearchParams(location.search).get('u') || sessionStorage.getItem('reset_u') || localStorage.getItem('reset_u') || '').replace(/[^0-9]/g, '').slice(0, 25);
+    // localStorage: a página de obrigado (mesmo site) lê depois da compra e avisa o robô.
+    if (u) { sessionStorage.setItem('reset_u', u); localStorage.setItem('reset_u', u); }
   } catch (e) {}
 
   if (CHECKOUT_URL) {
     var destino = CHECKOUT_URL;
     if (origem) destino += (destino.indexOf('?') > -1 ? '&' : '?') + 'utm_source=' + encodeURIComponent(origem);
+    // utm_content = id do Instagram: se a Eduzz devolver na entrega, a compra é reconhecida mesmo em outro navegador.
+    if (u) destino += (destino.indexOf('?') > -1 ? '&' : '?') + 'utm_content=' + u;
     document.querySelectorAll('.js-cta').forEach(function (a) {
       a.href = destino;
       if (u) a.addEventListener('click', function () {
