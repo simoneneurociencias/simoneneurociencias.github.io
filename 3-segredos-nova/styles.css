@@ -1783,7 +1783,7 @@ em{font-style:normal;color:var(--ouro)}
 @keyframes sePulsa{70%{box-shadow:0 0 0 8px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
 .se-base{height:10px;width:112%;margin:0 -6%;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#d2ae79,#7d5c30)}
 .se-chat{position:absolute;right:-6px;bottom:20px;display:grid;gap:5px;justify-items:end}
-.se-chat span{background:rgba(3,19,29,.92);border:1px solid rgba(210,174,121,.55);border-radius:12px 12px 2px 12px;padding:4px 9px;font-size:.66rem;color:var(--txt);opacity:0;transform:translateY(10px) scale(.9);transition:all .45s ease}
+.se-chat span{background:rgba(3,19,29,.92);border:1px solid rgba(210,174,121,.55);border-radius:12px 12px 2px 12px;padding:4px 9px;font-size:.66rem;color:var(--txt);opacity:0;transform:translateY(10px) scale(.9);transition:opacity .45s ease,transform .45s ease}
 .vivo .se-chat span{opacity:1;transform:none}
 .vivo .se-chat span:nth-child(1){transition-delay:1s}.vivo .se-chat span:nth-child(2){transition-delay:1.6s}.vivo .se-chat span:nth-child(3){transition-delay:2.2s}
 
@@ -2035,3 +2035,6 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 /* 08/12: botão dos 3 Segredos mais afastado dos envelopes */
 .sec-segredos .etapas.tres + .cta-meio{margin-top:48px!important}
 @media (max-width:640px){.sec-segredos .etapas.tres + .cta-meio{margin-top:28px!important}}
+
+/* 14/12: marca de foco para quem navega pelo teclado (não aparece no toque nem no clique) */
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #f0d49a;outline-offset:3px}
