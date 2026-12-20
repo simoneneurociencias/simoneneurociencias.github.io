@@ -2048,6 +2048,7 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 .bonus-txt p+p{margin-top:4px;font-size:.8rem;line-height:1.45;color:rgba(245,244,243,.78)}
 .bonus-img{flex:none;width:96px;height:78px;object-fit:cover;border-radius:8px;border:1px solid rgba(185,145,91,.25)}
 .bonus-img-cel{object-position:center top}
+.bonus-card{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 @media (max-width:640px){
   .bonus-lista{margin-top:16px;padding:0 4px}
   .bonus-item{gap:10px;padding:10px 10px 10px 12px}
