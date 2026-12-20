@@ -2038,3 +2038,23 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 
 /* 14/12: marca de foco para quem navega pelo teclado (não aparece no toque nem no clique) */
 :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #f0d49a;outline-offset:3px}
+
+/* ── 20/12/2026 · card do bônus Kit Consultório no WhatsApp (dentro do ingresso, antes do preço) ── */
+.bonus-kit{margin:14px 10px 0;border:1px solid rgba(185,145,91,.55);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(185,145,91,.12),rgba(185,145,91,.03));text-align:left;position:relative}
+.bonus-kit-selo{position:absolute;top:10px;left:10px;z-index:1;background:var(--ouro);color:#0a1620;font-weight:800;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:100px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.bonus-kit-capa{display:block;width:100%;height:auto;aspect-ratio:900/506}
+.bonus-kit-corpo{padding:16px 18px 18px}
+.bonus-kit-tit{font-family:var(--display);font-weight:600;font-size:1.02rem;line-height:1.25;color:var(--ouro-claro)}
+.bonus-kit-txt{margin-top:8px;font-size:.9rem;line-height:1.5;color:var(--txt)}
+.bonus-kit-itens{list-style:none;margin-top:12px;display:grid;gap:6px}
+.bonus-kit-itens li{position:relative;padding-left:24px;font-size:.88rem;color:var(--txt)}
+.bonus-kit-itens li::before{content:"✓";position:absolute;left:2px;color:var(--ouro);font-weight:700}
+@media (max-width:640px){
+  .bonus-kit{margin:10px 6px 0}
+  .bonus-kit-corpo{padding:12px 14px 14px}
+  .bonus-kit-tit{font-size:.95rem}
+  .bonus-kit-txt{font-size:min(.86rem,3.6vw);margin-top:6px}
+  .bonus-kit-itens{margin-top:8px;gap:4px}
+  .bonus-kit-itens li{font-size:min(.84rem,3.5vw)}
+}
+@media (max-width:640px){.ingresso-lista li.li-bonus{white-space:normal!important}}
