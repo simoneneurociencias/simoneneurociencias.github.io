@@ -35,7 +35,7 @@ var CHECKOUT_URL = 'https://chk.eduzz.com/797ZYA480E';
   }
 
   // Seções entram ao rolar
-  var alvos = document.querySelectorAll('.card-just, .lado, .etapa, .virada, .video-slot, .ingresso, .card-simone, .simone-vidro, .livro, .manifesto-caixa, .capa, .bonus-capa, .bonus-txt, .faq details, .metodo-logo, .metodo-def, .metodo-principio, .caixa-garantia, .fecho, .frase-reset, .cta-linha');
+  var alvos = document.querySelectorAll('.card-just, .lado, .etapa, .virada, .video-slot, .ingresso, .card-simone, .simone-vidro, .livro, .manifesto-caixa, .capa, .bonus-capa, .bonus-txt, .bonus-card-wrap, .faq details, .metodo-logo, .metodo-def, .metodo-principio, .caixa-garantia, .fecho, .frase-reset, .cta-linha');
   if (!('IntersectionObserver' in window)) return;
   alvos.forEach(function (el) {
     el.classList.add('revela');
