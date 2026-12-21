@@ -2080,11 +2080,11 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 @keyframes bk-gira{to{--bk-ang:360deg}}
 @media (prefers-reduced-motion:reduce){.bonus-card-wrap{animation:none;background:#d9b774}}
 /* 20/12/2026 · "No final dessa jornada": 01 acende, a linha desce até o 02, acende, desce até o 03, acende (repete ao voltar na tela) */
-.decisao-t2 .fim-linha::before{background:rgba(185,145,91,.18)!important}
-.decisao-t2 .fim-linha::after{content:"";position:absolute;left:17px;top:18px;width:2px;height:calc(100% - 36px);background:linear-gradient(180deg,#fff1d8,#d9b774);box-shadow:0 0 10px rgba(217,183,116,.8);transform:scaleY(var(--fl,0));transform-origin:top;transition:transform .8s cubic-bezier(.65,0,.35,1)}
-.decisao-t2 .fim-linha li{z-index:1}
-.decisao-t2 .fim-linha li::before{background:#021a28!important;color:var(--ouro)!important;box-shadow:none!important;transition:background .45s,color .45s,box-shadow .45s}
-.decisao-t2 .fim-linha li.on::before{background:#d9b774!important;color:#021a28!important;box-shadow:0 0 0 5px rgba(185,145,91,.14),0 0 22px rgba(210,174,121,.7)!important}
-.decisao-t2 .fim-linha li strong{transition:color .45s}
-.decisao-t2 .fim-linha li.on strong{color:#f0d49a}
-@media (prefers-reduced-motion:reduce){.decisao-t2 .fim-linha::after{transition:none}}
+.decisao-fim .ganhos-3.fim-linha::before{background:rgba(185,145,91,.18)!important}
+.decisao-fim .ganhos-3.fim-linha::after{content:"";position:absolute;left:16.5px;top:18px;width:3px;z-index:0;bottom:auto;height:calc(100% - 36px);background:linear-gradient(180deg,#fff1d8,#d9b774);box-shadow:0 0 10px rgba(217,183,116,.8);transform:scaleY(var(--fl,0))!important;transform-origin:top;transition:transform 1.1s cubic-bezier(.45,0,.55,1)}
+.decisao-fim .ganhos-3.fim-linha li{z-index:1}
+.decisao-fim .ganhos-3.fim-linha li::before{background:#021a28!important;color:var(--ouro)!important;box-shadow:none!important;transition:background .45s,color .45s,box-shadow .45s}
+.decisao-fim .ganhos-3.fim-linha li.on::before{background:#d9b774!important;color:#021a28!important;box-shadow:0 0 0 5px rgba(185,145,91,.14),0 0 22px rgba(210,174,121,.7)!important}
+.decisao-fim .ganhos-3.fim-linha li strong{transition:color .45s}
+.decisao-fim .ganhos-3.fim-linha li.on strong{color:#f0d49a}
+@media (prefers-reduced-motion:reduce){.decisao-fim .ganhos-3.fim-linha::after{transition:none}}

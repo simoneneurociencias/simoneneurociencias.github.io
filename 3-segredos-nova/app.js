@@ -327,9 +327,10 @@ var CHECKOUT_URL = 'https://chk.eduzz.com/797ZYA480E';
   function acender() {
     apagar();
     if (calmo) { ul.style.setProperty('--fl', 1); lis.forEach(function (li) { li.classList.add('on'); }); return; }
+    // 01 acende; 0,6 s depois a linha começa a descer (1,1 s); só quando ela chega o próximo acende
     lis.forEach(function (li, i) {
-      var t = 300 + i * 1300;
-      if (i > 0) timers.push(setTimeout(function () { ul.style.setProperty('--fl', fracao(i)); }, t - 800));
+      var t = 300 + i * 1900;
+      if (i > 0) timers.push(setTimeout(function () { ul.style.setProperty('--fl', fracao(i)); }, t - 1250));
       timers.push(setTimeout(function () { li.classList.add('on'); }, t));
     });
   }
