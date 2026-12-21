@@ -2088,3 +2088,4 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 .decisao-fim .ganhos-3.fim-linha li strong{transition:color .45s}
 .decisao-fim .ganhos-3.fim-linha li.on strong{color:#f0d49a}
 @media (prefers-reduced-motion:reduce){.decisao-fim .ganhos-3.fim-linha::after{transition:none}}
+.bonus-aviso span{display:block;white-space:nowrap}
