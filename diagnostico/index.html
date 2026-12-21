@@ -658,6 +658,29 @@
   }
   const CANAL = canalDaUrl();
 
+  // Contagem do funil (21/12/2026): só na versão com cadastro. Anota na aba
+  // "Contagem" da planilha de leads até onde a pessoa chegou, uma vez por etapa
+  // por visita, para saber se ninguém abre o link ou se param no cadastro.
+  // Não manda nome, e-mail nem respostas: só a etapa, a origem e um código da visita.
+  function contar(etapa) {
+    if (!ISCA || !WEBHOOK_URL) return;
+    try {
+      let visita = sessionStorage.getItem('cont_visita');
+      if (!visita) {
+        visita = Math.random().toString(36).slice(2, 12);
+        sessionStorage.setItem('cont_visita', visita);
+      }
+      if (sessionStorage.getItem('cont_' + etapa)) return;
+      sessionStorage.setItem('cont_' + etapa, '1');
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({ tipo: 'contagem', etapa: etapa, origem: CANAL || ORIGEM_ISCA, visita: visita })
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  contar('1 abriu');
+
   const perguntas = [
     { g: 1, t: "Evito me promover ou aparecer por medo do julgamento." },
     { g: 1, t: "Dependo quase só de indicações para conseguir clientes." },
@@ -715,6 +738,7 @@
       o.innerHTML = lvl + escala[idx];
       o.onclick = () => {
         respostas[i] = v;
+        contar('2 começou a responder');
         opts.querySelectorAll('.opt').forEach(el => el.classList.remove('sel'));
         o.classList.add('sel');
         document.getElementById('aviso').textContent = '';
@@ -815,12 +839,14 @@
         faturamentoInformado = leadBio.faturamento || '';
         enviarResultado(r, { nome: leadBio.nome, email: '', whatsapp: leadBio.whatsapp,
           faturamento: faturamentoInformado });
+        contar('4 cadastrou e viu o resultado');
         document.getElementById('verBtn').style.display = 'none';
         mostrarResultado(r);
         return;
       }
       // guarda o resultado e pede o contato antes de revelar
       ultimoResultado = r;
+      contar('3 chegou no cadastro');
       document.getElementById('verBtn').style.display = 'none';
       const gate = document.getElementById('gate');
       gate.style.display = 'block';
@@ -857,6 +883,7 @@
     enviarResultado(ultimoResultado, {
       nome: nome, email: email, whatsapp: whatsapp, faturamento: faturamento
     });
+    contar('4 cadastrou e viu o resultado');
     document.getElementById('gate').style.display = 'none';
     mostrarResultado(ultimoResultado);
   };
