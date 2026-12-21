@@ -2057,3 +2057,19 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
   .bonus-img{width:78px;height:66px}
 }
 @media (max-width:640px){.ingresso-lista li.li-bonus{white-space:normal!important}}
+
+/* 20/12/2026 · aviso de liberação do bônus: vermelho bordô com brilho sutil passando (por cima da faixa de baixo do card) */
+.bonus-card-wrap{position:relative;width:100%;max-width:400px;margin:0 auto;container-type:inline-size}
+.bonus-card-wrap .bonus-card{max-width:none}
+.bonus-aviso{position:absolute;left:7%;right:7%;bottom:3.6%;margin:0;text-align:center;font-family:Inter,Manrope,Arial,sans-serif;font-weight:700;font-size:3.15cqw;line-height:1.35;color:#7a1626;background:linear-gradient(100deg,#7a1626 42%,#e0566b 50%,#7a1626 58%);background-size:260% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:aviso-brilho 3.6s ease-in-out infinite}
+@keyframes aviso-brilho{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.bonus-aviso{animation:none;-webkit-text-fill-color:#7a1626;background:none}}
+
+/* 20/12/2026 · pedido dela: "O que faz" em azul e "O que não promete" em branco (não emenda branco com o card do bônus no celular) */
+.fronteira .lado-sim{background:linear-gradient(180deg,#0c3a5a,#072a42);color:#f3efe6;border:1px solid rgba(201,161,105,.35)}
+.fronteira .lado-sim h3{border-color:rgba(201,161,105,.3)}
+.fronteira .lado-sim h3 em,.fronteira .lado-sim p em{color:#d9b27a}
+.fronteira .lado-nao{background:var(--claro);color:#0b1a24;border:0}
+.fronteira .lado-nao h3{border-color:rgba(185,145,91,.35)}
+.fronteira .lado-nao p,.fronteira .lado-nao p em{color:#0b1a24}
+.fronteira .lado-nao p em{color:#8a6636}
