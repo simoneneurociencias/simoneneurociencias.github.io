@@ -2073,3 +2073,9 @@ body>section.sec.sec-segredos{justify-content:flex-start!important}
 .fronteira .lado-nao h3{border-color:rgba(185,145,91,.35)}
 .fronteira .lado-nao p,.fronteira .lado-nao p em{color:#0b1a24}
 .fronteira .lado-nao p em{color:#8a6636}
+/* 20/12/2026 · linha dourada correndo por fora do card do bônus (mesmo efeito 02 da caixa do método) */
+@property --bk-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.bonus-card-wrap{padding:3px;border-radius:17px;background:conic-gradient(from var(--bk-ang),rgba(185,145,91,.18) 0 62%,#d9b774 78%,#fff1d8 83%,#d9b774 87%,rgba(185,145,91,.18) 94%);animation:bk-gira 4.5s linear infinite;box-shadow:0 0 44px -14px rgba(217,183,116,.6)}
+.bonus-card-wrap .bonus-card{box-shadow:none}
+@keyframes bk-gira{to{--bk-ang:360deg}}
+@media (prefers-reduced-motion:reduce){.bonus-card-wrap{animation:none;background:#d9b774}}
