@@ -312,3 +312,26 @@ var CHECKOUT_URL = 'https://chk.eduzz.com/797ZYA480E';
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; if (visivel) ligar(); }).observe(cv);
   ligar();
 })();
+
+// 20/12/2026: "No final dessa jornada": 01 acende, a linha desce até o 02, que acende, depois até o 03. Ao sair da tela apaga, para repetir.
+(function () {
+  var ul = document.querySelector('.fim-linha');
+  if (!ul || !('IntersectionObserver' in window)) return;
+  var lis = [].slice.call(ul.children), timers = [];
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function apagar() { timers.forEach(clearTimeout); timers = []; ul.style.setProperty('--fl', 0); lis.forEach(function (li) { li.classList.remove('on'); }); }
+  function fracao(i) {
+    var r = ul.getBoundingClientRect(), a = lis[0].getBoundingClientRect(), z = lis[lis.length - 1].getBoundingClientRect(), c = lis[i].getBoundingClientRect();
+    var ini = a.top, fim = z.top; return fim > ini ? (c.top - ini) / (fim - ini) : 1;
+  }
+  function acender() {
+    apagar();
+    if (calmo) { ul.style.setProperty('--fl', 1); lis.forEach(function (li) { li.classList.add('on'); }); return; }
+    lis.forEach(function (li, i) {
+      var t = 300 + i * 1300;
+      if (i > 0) timers.push(setTimeout(function () { ul.style.setProperty('--fl', fracao(i)); }, t - 800));
+      timers.push(setTimeout(function () { li.classList.add('on'); }, t));
+    });
+  }
+  new IntersectionObserver(function (e) { if (e[0].isIntersecting) acender(); else apagar(); }, { threshold: 0.6 }).observe(ul);
+})();
