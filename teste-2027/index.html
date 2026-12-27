@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Teste "O que está segurando o seu consultório em 2027?" (27/12/2026).
+     Seis perguntas, resultado por permissão e botão para o WhatsApp Business da Simone.
+     Textos em textos.js. Nada é gravado: as respostas só saem daqui se a pessoa enviar a mensagem. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#001523">
+<title>O que está segurando o seu consultório em 2027?</title>
+<meta name="description" content="Um presente de Simone Carneiro para terapeutas: seis perguntas e o resultado na hora.">
+<meta property="og:title" content="O que está segurando o seu consultório em 2027?">
+<meta property="og:description" content="Um presente de Simone Carneiro para terapeutas: seis perguntas e o resultado na hora.">
+<meta property="og:image" content="https://lp.selfcreation.com.br/teste-2027/og.jpg">
+<meta property="og:url" content="https://lp.selfcreation.com.br/teste-2027/">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preload" as="image" href="cerebro.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --b{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --c{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --d{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --e{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --f{syntax:'<percentage>';inherits:false;initial-value:0%}
+:root{--ouro:#deae48;--luz:#f3cf73;--mut:#c3d1dc;--fundo:#001523;--curva:cubic-bezier(.4,.05,.25,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--fundo);-webkit-text-size-adjust:100%}
+body{color:#fff;font:400 17px/1.45 Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#tudo{position:relative;max-width:480px;min-height:100vh;min-height:100svh;margin:auto;display:flex;flex-direction:column;overflow:hidden;overflow:clip;
+ background:radial-gradient(ellipse 90% 420px at 25% 60px,#134868 0,transparent 75%),linear-gradient(#02304a,#001523 640px)}
+#palco{position:absolute;inset:0 0 auto;height:var(--h,60svh);overflow:hidden;transition:height .9s var(--curva);pointer-events:none;
+ -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+#camera{position:absolute;left:50%;top:50%;width:min(118vw,560px);aspect-ratio:1;margin:calc(min(118vw,560px)/-2) 0 0 calc(min(118vw,560px)/-2);transition:transform 1.5s var(--curva)}
+#camera img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-size:100% 100%}
+#palco,#camera{mix-blend-mode:screen}
+#apagado{opacity:.2;filter:saturate(.35)}
+#aceso{--m1:radial-gradient(circle at 27% 42%,#000 calc(var(--a)*.45),transparent var(--a));
+ --m2:radial-gradient(circle at 49% 29%,#000 calc(var(--b)*.45),transparent var(--b));
+ --m3:radial-gradient(circle at 73% 40%,#000 calc(var(--c)*.45),transparent var(--c));
+ --m4:radial-gradient(circle at 42% 58%,#000 calc(var(--d)*.45),transparent var(--d));
+ --m5:radial-gradient(circle at 64% 66%,#000 calc(var(--e)*.45),transparent var(--e));
+ --m6:radial-gradient(circle at 50% 47%,#000 calc(var(--f)*.45),transparent var(--f));
+ -webkit-mask-image:var(--m1),var(--m2),var(--m3),var(--m4),var(--m5),var(--m6);mask-image:var(--m1),var(--m2),var(--m3),var(--m4),var(--m5),var(--m6);
+ transition:--a 1.6s var(--curva),--b 1.6s var(--curva),--c 1.6s var(--curva),--d 1.6s var(--curva),--e 1.6s var(--curva),--f 1.6s var(--curva);
+ animation:pulsa 4.5s ease-in-out infinite}
+@keyframes pulsa{50%{filter:brightness(1.22)}}
+#topo{position:relative;z-index:2;display:flex;align-items:center;gap:12px;height:60px;padding:8px 16px 0}
+#voltar{width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,21,35,.6);color:#fff;font:400 26px/1 Roboto;cursor:pointer}
+#pontos:not(:empty){padding:9px 13px;border-radius:20px;background:rgba(0,21,35,.72)}
+#pontos{display:flex;gap:7px;margin-left:auto;align-items:center;font-size:15px;font-weight:500}
+#pontos i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ouro);transition:.6s}
+#pontos i.on{background:var(--luz);box-shadow:0 0 10px var(--luz)}
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px calc(18px + env(safe-area-inset-bottom))}
+main.res{justify-content:flex-start;padding-top:150px}
+main>*{animation:sobe .55s var(--curva) both}main>:nth-child(2){animation-delay:.08s}main>:nth-child(n+3){animation-delay:.16s}
+main.vai>*{animation:none;opacity:0;transition:opacity .25s}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
+h1,h2{font-weight:700;letter-spacing:-.01em;text-wrap:balance;outline:0}
+h1{font-size:clamp(31px,9vw,40px);line-height:1.1}h2{font-size:clamp(22px,6.3vw,27px);line-height:1.2}
+.ops{display:grid;gap:9px;margin-top:16px}
+.op{min-height:50px;padding:11px 16px;text-align:left;font:500 16.5px/1.28 Roboto,Arial;color:#fff;background:#06304a;border:1px solid rgba(222,174,72,.45);border-radius:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.op:active,.op.foi{background:var(--luz);border-color:var(--luz);color:#0a1b2a}
+.bt{display:block;width:100%;margin-top:18px;padding:16px;text-align:center;text-decoration:none;font:700 18px/1.25 Roboto,Arial;color:#0a1b2a;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#f7dc8f,#e2b557 50%,#c4963a);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.bt:disabled{opacity:.45}
+.quem{display:flex;align-items:center;gap:13px;margin-top:16px;line-height:1.3}
+.quem img{flex:none;width:62px;height:62px;border-radius:50%;border:2px solid var(--ouro)}
+.quem b{display:block;font-weight:700}.quem span,.mut{color:var(--mut)}
+p.txt{margin-top:13px}
+input{width:100%;margin-top:16px;padding:15px 16px;font:500 18px Roboto,Arial;color:#0a1b2a;background:#fff;border:0;border-radius:14px}
+.rot{font-size:15px;font-weight:700;color:var(--luz)}
+.perm{margin-top:10px;font-size:clamp(29px,8.4vw,36px);line-height:1.12;font-weight:900;color:var(--luz);text-wrap:balance}
+.passo{margin-top:22px;padding:17px;border-radius:16px;background:#fff;color:#12303f}.passo .rot{color:#7d5a10}.passo p+p{margin-top:5px}
+.outras{margin-top:26px;border-top:1px solid rgba(222,174,72,.4);padding-top:18px}
+.outras h3{font-size:17px;font-weight:700;margin-top:14px}.outras p{color:var(--mut)}.outras .rot{color:var(--luz)}
+.fim{margin-top:26px;border-top:1px solid rgba(222,174,72,.4);padding-top:18px}
+.tx{align-self:center;margin-top:10px;padding:12px;background:none;border:0;color:var(--mut);font:500 16px Roboto,Arial;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.aviso{margin-top:6px;font-size:14px;color:var(--mut);text-align:center}
+:focus-visible{outline:3px solid var(--luz);outline-offset:2px}h1:focus-visible,h2:focus-visible{outline:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="tudo">
+ <div id="palco"><div id="camera"><img id="apagado" src="cerebro.webp" alt=""><img id="aceso" src="cerebro.webp" alt=""></div></div>
+ <div id="topo"><button id="voltar" aria-label="Voltar">‹</button><div id="pontos"></div></div>
+ <main id="app"></main>
+</div>
+<noscript><p style="padding:40px;color:#fff">Para fazer o teste, ative o JavaScript do navegador.</p></noscript>
+<script src="textos.js?v=2"></script>
+<script>
+const WHATS='5521978849744';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ORDEM=Object.keys(T.perguntas),PASSOS=['entrada',...ORDEM,'nome','resultado'],PERM=['cobrar','mostrar','oferecer','agir'];
+const R={};let passo='entrada',vez=0;
+// câmera por tela: deslocamento x,y (% da imagem) e zoom, sempre para a região que vai acender
+const CAM={entrada:[0,3,1],momento:[20,8,1.45],cobrar:[2,18,1.45],mostrar:[-22,9,1.45],oferecer:[9,-10,1.45],agir:[-14,-15,1.45],origem:[0,3,1.6],nome:[0,3,1.05],resultado:[0,3,.8]};
+const DESEMPATE={inicio:'mostrar',oscila:'oferecer',teto:'cobrar',cresce:'agir'};
+const nota=k=>{const n=T.perguntas[k].o[R[k]].nota;return n?n+(R.origem===k?.5:0)+(DESEMPATE[R.momento]===k?.25:0):0};
+const ordenadas=()=>PERM.slice().sort((a,b)=>nota(b)-nota(a)||PERM.indexOf(a)-PERM.indexOf(b));
+const pode=p=>p==='entrada'||ORDEM.slice(0,p==='nome'||p==='resultado'?6:ORDEM.indexOf(p)).every(k=>R[k])&&(p!=='resultado'||R.nome);
+const poe=(s,v)=>Object.entries(v).reduce((t,[k,x])=>t.split('{'+k+'}').join(x),s);
+
+function cena(){
+ const i=ORDEM.indexOf(passo),n=i<0?(passo==='entrada'?0:6):i,todo=passo==='resultado';
+ 'abcdef'.split('').forEach((l,j)=>$('#aceso').style.setProperty('--'+l,todo?'75%':passo==='entrada'?(j===5?'24%':'0%'):j<n?'30%':'0%'));
+ const [x,y,z]=CAM[passo];$('#camera').style.transform=`scale(${z}) translate(${x}%,${y}%)`;
+ $('#voltar').style.visibility=passo==='entrada'?'hidden':'visible';
+ $('#pontos').innerHTML=i<0?'':ORDEM.map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')+`<span>${i+1} de 6</span>`;
+}
+// o cérebro ocupa o espaço que sobra acima do texto
+function mede(){
+ const p=app.firstElementChild;if(!p)return;
+ const t=p.offsetTop+app.offsetTop;
+ $('#palco').style.setProperty('--h',(passo==='resultado'?250:Math.max(190,t+(passo==='entrada'?50:26)))+'px');
+}
+function tela(h){app.className=passo==='resultado'?'res':'';app.innerHTML=h;scrollTo(0,0);mede();const t=app.querySelector('h1,h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
+function mostra(){
+ if(!pode(passo)){passo='entrada';history.replaceState({p:passo},'')}
+ cena();(TELAS[passo]||pergunta)();
+}
+function ir(p){const eu=++vez;app.classList.add('vai');setTimeout(()=>{if(eu!==vez)return;passo=p;history.pushState({p},'');mostra()},260)}
+addEventListener('popstate',e=>{vez++;passo=e.state&&e.state.p||'entrada';mostra()});
+addEventListener('resize',mede);
+$('#voltar').onclick=()=>history.back();
+
+function pergunta(){
+ const k=passo,p=T.perguntas[k];let ja=false;
+ tela(`<h2>${esc(p.q)}</h2><div class="ops">${Object.entries(p.o).map(([v,o])=>`<button class="op${R[k]===v?' foi':''}" data-v="${v}">${esc(o.t)}</button>`).join('')}</div>`);
+ app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{
+  if(ja)return;ja=true;app.querySelectorAll('.op').forEach(x=>x.classList.toggle('foi',x===b));R[k]=b.dataset.v;
+  const i=ORDEM.indexOf(k);$('#aceso').style.setProperty('--'+'abcdef'[i],'30%');$('#pontos').children[i].classList.add('on');
+  const eu=vez;setTimeout(()=>{if(eu===vez&&passo===k)ir(PASSOS[PASSOS.indexOf(k)+1])},750);
+ });
+}
+const TELAS={
+ entrada(){const e=T.entrada;
+  tela(`<h1>${esc(e.titulo)}</h1><div class="quem"><img src="simone.webp" alt="Simone Carneiro" width="62" height="62"><p><b>${esc(e.presente)}</b><span>${esc(e.para)}</span></p></div><p class="txt">${esc(e.texto)}</p><button class="bt" id="ok">${esc(e.botao)}</button>`);
+  $('#ok').onclick=()=>ir('momento')},
+ nome(){const e=T.nome;
+  tela(`<h2>${esc(e.q)}</h2><p class="txt mut">${esc(e.texto)}</p><input id="nm" autocomplete="given-name" autocapitalize="words" maxlength="24" placeholder="${esc(e.campo)}" aria-label="${esc(e.campo)}" value="${esc(R.nome||'')}"><button class="bt" id="ok">${esc(e.botao)}</button>`);
+  const c=$('#nm'),b=$('#ok'),l=()=>c.value.replace(/[^\p{L}\p{M}' -]/gu,'').trim().split(/\s+/)[0];
+  const v=()=>b.disabled=l().length<2;v();c.oninput=v;
+  b.onclick=()=>{const n=l();if(n.length<2)return;R.nome=n[0].toLocaleUpperCase('pt-BR')+n.slice(1);c.blur();ir('resultado')};
+  c.onkeydown=e=>{if(e.key==='Enter')b.click()}},
+ resultado(){
+  const e=T.resultado,o=ordenadas(),livre=!nota(o[0]),k=o[0],P=T.permissoes,fr=T.perguntas.origem.o[R.origem].r;
+  const msg=poe(T.zap,{nome:R.nome,permissao:livre?T.zapLivre:P[k].nome.toLowerCase()});
+  tela(`<p class="rot">${esc(e.rotulo)}</p><h2 style="margin-top:6px">${esc(poe(livre?e.tituloLivre:e.titulo,{nome:R.nome}))}</h2>`
+  +(livre?'':`<p class="perm">${esc(P[k].nome)}</p>`)
+  +`<p class="txt">${esc(T.perguntas.momento.o[R.momento].r)} ${esc(livre?e.textoLivre:P[k].texto)}</p>`
+  +(!livre&&R.origem===k?`<p class="txt">${esc(poe(e.origem,{frase:fr}))}</p>`:'')
+  +(livre?'':`<div class="passo"><p class="rot">${esc(e.passo)}</p><p>${esc(P[k].passo)}</p></div>`)
+  +`<div class="outras"><p class="rot">${esc(livre?e.outrasLivre:e.outras)}</p>${o.slice(livre?0:1).map(x=>`<h3>${esc(P[x].nome)}</h3><p>${esc(nota(x)?P[x].curto:P[x].livre)}</p>`).join('')}</div>`
+  +`<div class="fim">${livre?'':`<p>${esc(e.fecho)}</p>`}<div class="quem"><img src="simone.webp" alt="Simone Carneiro" width="62" height="62"><p><b>${esc(e.chamada)}</b></p></div><a class="bt" id="zap" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}">${esc(e.botao)}</a></div>`
+  +`<button class="tx" id="de">${esc(e.refazer)}</button><p class="aviso">${esc(e.aviso)}</p>`);
+  $('#de').onclick=()=>{Object.keys(R).forEach(x=>delete R[x]);ir('entrada')}}
+};
+history.replaceState({p:'entrada'},'');mostra();
+if(document.fonts)document.fonts.ready.then(mede);
+</script>
+</body>
+</html>
