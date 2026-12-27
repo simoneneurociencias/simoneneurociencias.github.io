@@ -2,16 +2,16 @@
 <html lang="pt-BR">
 <head>
 <!-- Teste "O que está segurando o seu consultório em 2027?" (27/12/2026).
-     Seis perguntas, resultado por permissão e botão para o WhatsApp Business da Simone.
+     Seis perguntas, uma sétima ligada à permissão mais baixa, resultado por permissão e botão para o WhatsApp Business da Simone.
      Textos em textos.js. Nada é gravado: as respostas só saem daqui se a pessoa enviar a mensagem. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#001523">
 <title>O que está segurando o seu consultório em 2027?</title>
-<meta name="description" content="Um presente de Simone Carneiro para terapeutas: seis perguntas e o resultado na hora.">
+<meta name="description" content="Um presente de Simone Carneiro para terapeutas: sete perguntas e o resultado na hora.">
 <meta property="og:title" content="O que está segurando o seu consultório em 2027?">
-<meta property="og:description" content="Um presente de Simone Carneiro para terapeutas: seis perguntas e o resultado na hora.">
+<meta property="og:description" content="Um presente de Simone Carneiro para terapeutas: sete perguntas e o resultado na hora.">
 <meta property="og:image" content="https://lp.selfcreation.com.br/teste-2027/og.jpg">
 <meta property="og:url" content="https://lp.selfcreation.com.br/teste-2027/">
 <link rel="icon" href="/favicon-32.png">
@@ -68,7 +68,7 @@ h1{font-size:clamp(31px,9vw,40px);line-height:1.1}h2{font-size:clamp(22px,6.3vw,
 .quem{display:flex;align-items:center;gap:13px;margin-top:16px;line-height:1.3}
 .quem img{flex:none;width:62px;height:62px;border-radius:50%;border:2px solid var(--ouro)}
 .quem b{display:block;font-weight:700}.quem span,.mut{color:var(--mut)}
-p.txt{margin-top:13px}
+p.txt{margin-top:13px}.eco{margin-bottom:8px}
 input{width:100%;margin-top:16px;padding:15px 16px;font:500 18px Roboto,Arial;color:#0a1b2a;background:#fff;border:0;border-radius:14px}
 .rot{font-size:15px;font-weight:700;color:var(--luz)}
 .perm{margin-top:10px;font-size:clamp(29px,8.4vw,36px);line-height:1.12;font-weight:900;color:var(--luz);text-wrap:balance}
@@ -89,27 +89,30 @@ input{width:100%;margin-top:16px;padding:15px 16px;font:500 18px Roboto,Arial;co
  <main id="app"></main>
 </div>
 <noscript><p style="padding:40px;color:#fff">Para fazer o teste, ative o JavaScript do navegador.</p></noscript>
-<script src="textos.js?v=2"></script>
+<script src="textos.js?v=3"></script>
 <script>
 const WHATS='5521978849744';
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ORDEM=Object.keys(T.perguntas),PASSOS=['entrada',...ORDEM,'nome','resultado'],PERM=['cobrar','mostrar','oferecer','agir'];
+const ORDEM=Object.keys(T.perguntas),PASSOS=['entrada',...ORDEM,'desejo','nome','resultado'],PERM=['cobrar','mostrar','oferecer','agir'];
 const R={};let passo='entrada',vez=0;
 // câmera por tela: deslocamento x,y (% da imagem) e zoom, sempre para a região que vai acender
-const CAM={entrada:[0,3,1],momento:[20,8,1.45],cobrar:[2,18,1.45],mostrar:[-22,9,1.45],oferecer:[9,-10,1.45],agir:[-14,-15,1.45],origem:[0,3,1.6],nome:[0,3,1.05],resultado:[0,3,.8]};
+const CAM={entrada:[0,3,1],momento:[20,8,1.45],cobrar:[2,18,1.45],mostrar:[-22,9,1.45],oferecer:[9,-10,1.45],agir:[-14,-15,1.45],origem:[0,3,1.6],desejo:[0,3,1.2],nome:[0,3,1.05],resultado:[0,3,.8]};
 const DESEMPATE={inicio:'mostrar',oscila:'oferecer',teto:'cobrar',cresce:'agir'};
 const nota=k=>{const n=T.perguntas[k].o[R[k]].nota;return n?n+(R.origem===k?.5:0)+(DESEMPATE[R.momento]===k?.25:0):0};
 const ordenadas=()=>PERM.slice().sort((a,b)=>nota(b)-nota(a)||PERM.indexOf(a)-PERM.indexOf(b));
-const pode=p=>p==='entrada'||ORDEM.slice(0,p==='nome'||p==='resultado'?6:ORDEM.indexOf(p)).every(k=>R[k])&&(p!=='resultado'||R.nome);
+const chave=()=>{const k=ordenadas()[0];return nota(k)?k:'livre'};
+// guarda também a permissão: se a pessoa voltar e o resultado mudar, a pergunta 7 é refeita
+const querer=()=>R.desejo&&R.desejo.k===chave()?T.desejo.o[R.desejo.k][R.desejo.i]:null;
+const pode=p=>p==='entrada'||(ORDEM.includes(p)?ORDEM.slice(0,ORDEM.indexOf(p)):ORDEM).every(k=>R[k])&&(p!=='nome'&&p!=='resultado'||querer())&&(p!=='resultado'||R.nome);
 const poe=(s,v)=>Object.entries(v).reduce((t,[k,x])=>t.split('{'+k+'}').join(x),s);
 
 function cena(){
- const i=ORDEM.indexOf(passo),n=i<0?(passo==='entrada'?0:6):i,todo=passo==='resultado';
+ const i=ORDEM.indexOf(passo),c=passo==='desejo'?6:i,n=i<0?(passo==='entrada'?0:6):i,todo=passo==='resultado';
  'abcdef'.split('').forEach((l,j)=>$('#aceso').style.setProperty('--'+l,todo?'75%':passo==='entrada'?(j===5?'24%':'0%'):j<n?'30%':'0%'));
  const [x,y,z]=CAM[passo];$('#camera').style.transform=`scale(${z}) translate(${x}%,${y}%)`;
  $('#voltar').style.visibility=passo==='entrada'?'hidden':'visible';
- $('#pontos').innerHTML=i<0?'':ORDEM.map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')+`<span>${i+1} de 6</span>`;
+ $('#pontos').innerHTML=c<0?'':[0,1,2,3,4,5,6].map(j=>`<i class="${j<c?'on':''}"></i>`).join('')+`<span>${c+1} de 7</span>`;
 }
 // o cérebro ocupa o espaço que sobra acima do texto
 function mede(){
@@ -119,7 +122,7 @@ function mede(){
 }
 function tela(h){app.className=passo==='resultado'?'res':'';app.innerHTML=h;scrollTo(0,0);mede();const t=app.querySelector('h1,h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
 function mostra(){
- if(!pode(passo)){passo='entrada';history.replaceState({p:passo},'')}
+ if(!pode(passo)){passo=ORDEM.every(k=>R[k])?'desejo':'entrada';history.replaceState({p:passo},'')}
  cena();(TELAS[passo]||pergunta)();
 }
 function ir(p){const eu=++vez;app.classList.add('vai');setTimeout(()=>{if(eu!==vez)return;passo=p;history.pushState({p},'');mostra()},260)}
@@ -140,6 +143,10 @@ const TELAS={
  entrada(){const e=T.entrada;
   tela(`<h1>${esc(e.titulo)}</h1><div class="quem"><img src="simone.webp" alt="Simone Carneiro" width="62" height="62"><p><b>${esc(e.presente)}</b><span>${esc(e.para)}</span></p></div><p class="txt">${esc(e.texto)}</p><button class="bt" id="ok">${esc(e.botao)}</button>`);
   $('#ok').onclick=()=>ir('momento')},
+ desejo(){
+  const k=chave(),q=querer();let ja=false;
+  tela(`<p class="mut eco">${esc(k==='livre'?T.desejo.ecoLivre:T.perguntas[k].o[R[k]].eco)}</p><h2>${esc(T.desejo.q)}</h2><div class="ops">${T.desejo.o[k].map((o,i)=>`<button class="op${o===q?' foi':''}">${esc(o.t)}</button>`).join('')}</div>`);
+  app.querySelectorAll('.op').forEach((b,i)=>b.onclick=()=>{if(ja)return;ja=true;app.querySelectorAll('.op').forEach(x=>x.classList.toggle('foi',x===b));R.desejo={k,i};$('#pontos').children[6].classList.add('on');const eu=vez;setTimeout(()=>{if(eu===vez&&passo==='desejo')ir('nome')},750)})},
  nome(){const e=T.nome;
   tela(`<h2>${esc(e.q)}</h2><p class="txt mut">${esc(e.texto)}</p><input id="nm" autocomplete="given-name" autocapitalize="words" maxlength="24" placeholder="${esc(e.campo)}" aria-label="${esc(e.campo)}" value="${esc(R.nome||'')}"><button class="bt" id="ok">${esc(e.botao)}</button>`);
   const c=$('#nm'),b=$('#ok'),l=()=>c.value.replace(/[^\p{L}\p{M}' -]/gu,'').trim().split(/\s+/)[0];
@@ -147,11 +154,12 @@ const TELAS={
   b.onclick=()=>{const n=l();if(n.length<2)return;R.nome=n[0].toLocaleUpperCase('pt-BR')+n.slice(1);c.blur();ir('resultado')};
   c.onkeydown=e=>{if(e.key==='Enter')b.click()}},
  resultado(){
-  const e=T.resultado,o=ordenadas(),livre=!nota(o[0]),k=o[0],P=T.permissoes,fr=T.perguntas.origem.o[R.origem].r;
-  const msg=poe(T.zap,{nome:R.nome,permissao:livre?T.zapLivre:P[k].nome.toLowerCase()});
+  const e=T.resultado,o=ordenadas(),livre=!nota(o[0]),k=o[0],P=T.permissoes,d=querer(),fr=T.perguntas.origem.o[R.origem].r;
+  const msg=poe(T.zap,{nome:R.nome,permissao:livre?T.zapLivre:P[k].nome.toLowerCase(),desejo:d.t[0].toLowerCase()+d.t.slice(1)});
   tela(`<p class="rot">${esc(e.rotulo)}</p><h2 style="margin-top:6px">${esc(poe(livre?e.tituloLivre:e.titulo,{nome:R.nome}))}</h2>`
   +(livre?'':`<p class="perm">${esc(P[k].nome)}</p>`)
   +`<p class="txt">${esc(T.perguntas.momento.o[R.momento].r)} ${esc(livre?e.textoLivre:P[k].texto)}</p>`
+  +`<p class="txt"><b>${esc(poe(livre?e.desejoLivre:e.desejo,{desejo:d.r}))}</b></p>`
   +(!livre&&R.origem===k?`<p class="txt">${esc(poe(e.origem,{frase:fr}))}</p>`:'')
   +(livre?'':`<div class="passo"><p class="rot">${esc(e.passo)}</p><p>${esc(P[k].passo)}</p></div>`)
   +`<div class="outras"><p class="rot">${esc(livre?e.outrasLivre:e.outras)}</p>${o.slice(livre?0:1).map(x=>`<h3>${esc(P[x].nome)}</h3><p>${esc(nota(x)?P[x].curto:P[x].livre)}</p>`).join('')}</div>`
