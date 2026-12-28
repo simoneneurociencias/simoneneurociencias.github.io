@@ -12,7 +12,7 @@
 <meta name="description" content="6 perguntas para olhar para si e, no final, uma carta para você. São só 3 minutinhos.">
 <meta property="og:title" content="Uma pausa para você">
 <meta property="og:description" content="6 perguntas para olhar para si e, no final, uma carta para você. São só 3 minutinhos.">
-<meta property="og:image" content="https://lp.selfcreation.com.br/presente-janeiro-branco/og.jpg?v=2">
+<meta property="og:image" content="https://lp.selfcreation.com.br/presente-janeiro-branco/og.jpg?v=3">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,22 +58,17 @@ input{font:inherit;font-size:1.1rem;width:100%;padding:14px 16px;border-radius:1
 .zap{background:#fff;border-radius:14px;border-bottom-right-radius:3px;padding:12px 15px;font-size:.96rem;line-height:1.4;box-shadow:inset 0 0 0 1.5px var(--linha)}
 .cvv{font-size:.95rem;font-weight:600;line-height:1.4;border-radius:12px;padding:12px 15px;background:color-mix(in srgb,var(--ouro) 14%,#fff)}.cvv a{color:inherit}
 /* envelope */
-.env{flex:1;display:grid;place-items:center;min-height:200px}
-.env svg{width:100%;max-width:330px;height:auto;overflow:visible}
-.env .aba{transform-box:fill-box;transform-origin:50% 0;transition:transform .55s ease-in}
-.env .papel{transition:transform .8s .45s cubic-bezier(.2,.8,.3,1)}
-.env .selo{transition:opacity .3s,transform .3s;transform-box:fill-box;transform-origin:center}
-.abre .aba{transform:scaleY(-1)}.abre .papel{transform:translateY(-92px)}.abre .selo{opacity:0;transform:scale(1.3)}
-.env .anel{transform-box:fill-box;transform-origin:center;animation:chama 2.8s ease-out infinite}
-@keyframes chama{0%{transform:scale(1);opacity:.6}70%,to{transform:scale(1.55);opacity:0}}
+.env{flex:1;position:relative;min-height:150px;max-height:440px;margin-block:auto}
+.env img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.1s ease-in,opacity .5s .6s}
+.abre img{transform:scale(1.14);opacity:0}
 #img{position:fixed;inset:0;z-index:5;background:rgb(11 42 63/.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
 #img[hidden]{display:none}#img img{max-width:100%;max-height:calc(100dvh - 190px);border-radius:8px}#img div{display:flex;gap:10px;width:100%;max-width:360px}
 #img .b{background:#fff;color:var(--tinta)!important}
-@media(max-height:620px){#app{gap:11px;padding-top:16px}h1{font-size:1.86rem}h2{font-size:1.3rem}.folha svg{height:84px}.frase svg{height:104px}.fina{display:none}.ops{gap:6px}.ops button{min-height:44px;padding:8px 14px}.env{min-height:170px}.env svg{max-width:262px}.carta{padding:18px 18px;font-size:1.03rem;line-height:1.48}}
+@media(max-height:620px){#app{gap:11px;padding-top:16px}h1{font-size:1.86rem}h2{font-size:1.3rem}.folha svg{height:84px}.frase svg{height:104px}.fina{display:none}.ops{gap:6px}.ops button{min-height:44px;padding:8px 14px}.carta{padding:18px 18px;font-size:1.03rem;line-height:1.48}}
 @media(min-width:900px){
  #app{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:64px;row-gap:18px;padding:28px}
  .t{grid-column:2;grid-row:2}.a{grid-column:2;grid-row:3;margin:0}.p,.env{grid-column:1;grid-row:1/5;align-self:center;width:100%}
- h1{font-size:2.9rem}h2{font-size:1.85rem}.folha:not(.carta) svg{height:240px}.env svg{max-width:440px}.carta{font-size:1.15rem;padding:30px 32px}
+ h1{font-size:2.9rem}h2{font-size:1.85rem}.folha:not(.carta) svg{height:240px}.env{height:min(84dvh,580px);max-height:none}.carta{font-size:1.15rem;padding:30px 32px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -112,13 +107,7 @@ function ramo(n,flor,cor){const c=cor||{forte:'var(--forte)',claro:'var(--claro)
 // desenha como estava e, no quadro seguinte, faz crescer a parte nova
 function cresce(n,flor){const f=app.querySelector('.p.folha');if(!f)return;const vai=()=>{f.querySelector('.ramo').style.setProperty('--n',n||-.4);f.querySelectorAll('.f:not(.g)').forEach((x,i)=>x.classList.toggle('on',i<n*2));f.querySelectorAll('.g').forEach(x=>x.classList.toggle('on',!!flor))};CALMO?vai():setTimeout(vai,60)}
 const folha=(n,flor)=>`<div class="p folha">${ramo(n,flor)}</div>`;
-const ENVELOPE=`<div class="env"><svg viewBox="0 0 320 236" aria-hidden="true"><ellipse cx="160" cy="226" rx="128" ry="8" fill="var(--tinta)" opacity=".13"/>
- <rect x="24" y="66" width="272" height="156" rx="10" fill="color-mix(in srgb,var(--forte) 78%,#000)"/>
- <g class="papel"><rect x="42" y="78" width="236" height="136" rx="5" fill="#fff" stroke="var(--linha)"/></g>
- <path d="M24 74L160 158L296 74V212a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10Z" fill="var(--forte)"/>
- <path d="M27 219L132 148M293 219L188 148" stroke="#fff" stroke-opacity=".2" stroke-width="1.5" fill="none"/>
- <path class="aba" d="M24 74a8 8 0 0 1 8-8H288a8 8 0 0 1 8 8L168 160a14 14 0 0 1-16 0Z" fill="color-mix(in srgb,var(--forte) 90%,#fff)" stroke="#fff" stroke-opacity=".22"/>
- <g class="selo"><circle class="anel" cx="160" cy="150" r="25" fill="none" stroke="var(--ouro)" stroke-width="2"/><circle cx="160" cy="150" r="25" fill="var(--ouro)"/><circle cx="160" cy="150" r="19.5" fill="none" stroke="#fff" stroke-opacity=".6"/><path d="M151 161C156 154 163 147 170 140M157 154C150 153 148 148 149 143C155 144 158 148 157 154ZM163 147C158 143 159 138 162 135C166 138 167 143 163 147ZM161 151C166 149 171 151 174 154C169 158 164 156 161 151Z" fill="#fff" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g></svg></div>`;
+const ENVELOPE=`<div class="env"><img src="https://lp.selfcreation.com.br/presente-janeiro-branco/carta.webp" width="840" height="888" alt="" decoding="async"></div>`;
 
 /* ---- telas ---- */
 const quem=(b,s)=>`<div class="quem"><img src="${esc(DONO.foto)}" alt="" width="52" height="52"><p><b>${esc(b)}</b>${s?`<span>${s}</span>`:''}</p></div>`;
