@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3f7fa">
 <title>Uma pausa para você</title>
-<meta name="description" content="6 perguntas, 3 minutinhos e uma carta especial no final. Um momento seu.">
+<meta name="description" content="6 perguntas para olhar para si e, no final, uma carta para você. São só 3 minutinhos.">
 <meta property="og:title" content="Uma pausa para você">
-<meta property="og:description" content="6 perguntas, 3 minutinhos e uma carta especial no final. Um momento seu.">
+<meta property="og:description" content="6 perguntas para olhar para si e, no final, uma carta para você. São só 3 minutinhos.">
 <meta property="og:image" content="https://lp.selfcreation.com.br/presente-janeiro-branco/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +29,7 @@ button,.b{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:
 .b{display:block;width:100%;min-height:54px;padding:14px 18px;border:0;border-radius:14px;background:var(--forte);color:#fff!important;font-weight:700;font-size:1.06rem;text-align:center;text-decoration:none}
 .b.s{background:none;color:var(--forte)!important;box-shadow:inset 0 0 0 1.5px var(--forte)}
 .tx{background:none;border:0;padding:10px;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--forte);font-weight:600;align-self:center}
+.envie{padding:10px 0;font-size:.97rem;white-space:nowrap}
 .a{display:flex;flex-direction:column;gap:10px;margin-top:auto}
 .t{display:flex;flex-direction:column;gap:12px}
 .mini{font-size:.88rem;line-height:1.4;color:color-mix(in srgb,var(--tinta) 82%,#fff)}
@@ -141,7 +142,7 @@ const TELAS={
   carta1:()=>carta(0),carta2:()=>carta(1),carta3:()=>carta(2),
   passo(){app.innerHTML=folha(N,1)+`<div class="t"><p class="rot">${esc(T.passo.rotulo)}</p><h2>${esc(op(2).passo)}</h2></div><div class="a">${bt('vai',T.passo.botao)}</div>`;liga('vai',seguinte)},
   frase(){app.innerHTML=`<div class="p folha frase">${ramo(N,1)}<p>${esc(op(5).frase)}</p><small>${esc(DONO.nome)}, ${esc(T.capa.assina)}</small></div><div class="t centro"><p class="rot">${esc(T.frase.rotulo)}</p></div><div class="a">${bt('salva',T.frase.salvar,'b s')}${bt('vai',T.frase.botao)}</div>`;liga('vai',seguinte);liga('salva',guarda)},
-  convite(){const V=T.convite,m=poe(nome?V.zap:V.zapSem),s=delicado();app.innerHTML=`<div class="p folha fina">${ramo(N,1)}</div><div class="t"><h2>${esc(V.titulo)}</h2>${quem(DONO.nome,esc(DONO.credencial)+(DONO.sobre?'<br>'+esc(DONO.sobre):''))}<p>${esc(poe(s?V.suave:V.texto))}</p>${s?cvv():`<div><p class="mini">${esc(V.previa)}</p><p class="zap">${esc(m)}</p></div>`}</div><div class="a"><a class="b" target="_blank" rel="noopener" href="${esc(zap(m))}">${esc(V.botao)}</a>${bt('de',V.refazer,'tx')}</div>`;
+  convite(){const V=T.convite,m=poe(nome?V.zap:V.zapSem),s=delicado();app.innerHTML=`<div class="p folha fina">${ramo(N,1)}</div><div class="t"><h2>${esc(V.titulo)}</h2>${quem(DONO.nome,esc(DONO.credencial)+(DONO.sobre?'<br>'+esc(DONO.sobre):''))}<p>${esc(poe(s?V.suave:V.texto))}</p>${s?cvv():`<div><p class="mini">${esc(V.previa)}</p><p class="zap">${esc(m)}</p></div>`}</div><div class="a"><a class="b" target="_blank" rel="noopener" href="${esc(zap(m))}">${esc(V.botao)}</a>${s?'':`<a class="tx envie" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+encodeURIComponent(V.envieTexto+'\n\n'+location.origin+location.pathname))}">${esc(V.envie)}</a>`}${bt('de',V.refazer,'tx')}</div>`;
     liga('de',()=>{R={};nome=convidado;ir('capa')})}
 };
 function pergunta(){const i=+passo.slice(1),p=T.perguntas[i],ja=R[p.id];

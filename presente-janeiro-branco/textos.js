@@ -4,7 +4,7 @@ const T = {
   capa: { titulo: "Uma pausa para você.", tituloNome: "{nome}, uma pausa para você.", texto: "Antes de continuar no ritmo de sempre, que tal reservar alguns minutos para se ouvir?", assina: "com carinho", botao: "Quero fazer essa pausa", nota: "São só 3 minutinhos, e suas respostas são privadas." },
   combinado: {
     titulo: "Este momento é seu.",
-    texto: "São 6 perguntas, uns 3 minutinhos. Responda com calma, do jeito que você está hoje. A cada resposta, um desenho cresce na tela. No fim, tem uma carta para você.",
+    texto: "São 6 perguntas para olhar para si, uns 3 minutinhos. Responda com calma, do jeito que você está hoje. A cada resposta, um desenho cresce na tela. No fim, tem uma carta para você.",
     sigilo: "Suas respostas são privadas: ficam só neste aparelho. Ninguém recebe, nem eu.",
     botao: "Vamos começar"
   },
@@ -79,7 +79,9 @@ const T = {
     previa: "A mensagem já vai pronta:",
     zap: "Oi, {dono}! Aqui é {nome}. Abri a carta do Janeiro Branco e gostaria de conversar.",
     zapSem: "Oi, {dono}! Abri a carta do Janeiro Branco e gostaria de conversar.",
-    botao: "Quero conversar", refazer: "Abrir de novo"
+    botao: "Quero conversar", refazer: "Abrir de novo",
+    envie: "Envie este convite para alguém especial",
+    envieTexto: "Fiz uma pausa e lembrei de você. São 6 perguntas para olhar para si e, no final, tem uma carta. Leva só 3 minutinhos."
   },
   acabou: { titulo: "Esta carta foi de janeiro.", texto: "Que bom que você veio. Se quiser conversar, o meu WhatsApp continua aberto.", botao: "Chamar no WhatsApp", zap: "Oi, {dono}! Abri a carta do Janeiro Branco e gostaria de conversar." }
 };
