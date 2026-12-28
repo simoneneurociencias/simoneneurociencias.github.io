@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Presente do Janeiro Branco (27/12/2026). Modelo da skill /presente-interativo.
+     Textos em textos.js, dados de quem oferece em dono.js. Desenho todo em SVG próprio.
+     As respostas ficam só no aparelho (sessionStorage): nada é enviado. O menu "Presentes" do mapa-diagnostico usa este mesmo arquivo e troca o dono.js. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f7fa">
+<title>Uma página em branco para você</title>
+<meta name="description" content="Um presente para o seu Janeiro Branco.">
+<meta property="og:title" content="Uma página em branco para você">
+<meta property="og:description" content="Um presente para o seu Janeiro Branco. Leva uns 3 minutos.">
+<meta property="og:image" content="https://lp.selfcreation.com.br/presente-janeiro-branco/og.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#f3f7fa;--tinta:#0b2a3f;--forte:#0f3d5c;--ouro:#c8952b;--claro:color-mix(in srgb,var(--forte) 45%,#fff);--linha:color-mix(in srgb,var(--forte) 20%,#fff)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--fundo);color:var(--tinta);font:500 17px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(#fff,var(--fundo) 60%)}
+#app{min-height:100vh;min-height:100dvh;max-width:460px;margin:auto;padding:20px 22px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;transition:opacity .22s}
+#app.vai{opacity:0}
+h1,h2{font-weight:700;line-height:1.16;letter-spacing:-.015em;text-wrap:balance;outline:0}
+h1{font-size:2rem}h2{font-size:1.42rem}
+button,.b{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}[tabindex="-1"]:focus-visible{outline:0}
+.b{display:block;width:100%;min-height:54px;padding:14px 18px;border:0;border-radius:14px;background:var(--forte);color:#fff!important;font-weight:700;font-size:1.06rem;text-align:center;text-decoration:none}
+.b.s{background:none;color:var(--forte)!important;box-shadow:inset 0 0 0 1.5px var(--forte)}
+.tx{background:none;border:0;padding:10px;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--forte);font-weight:600;align-self:center}
+.a{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.t{display:flex;flex-direction:column;gap:12px}
+.mini{font-size:.88rem;line-height:1.4;color:color-mix(in srgb,var(--tinta) 82%,#fff)}
+.centro{text-align:center}
+.quem{display:flex;align-items:center;gap:12px;font-size:1.02rem;line-height:1.3}
+.quem img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ouro)}
+.quem b,.quem span{display:block}.quem span{font-size:.9rem;font-weight:500}
+/* folha em que o desenho cresce */
+.folha{background:#fff;border-radius:6px;box-shadow:0 0 0 1px rgb(11 42 63/.07),0 1px 2px rgb(11 42 63/.14),0 14px 30px -14px rgb(11 42 63/.32);padding:6px 10px}
+.folha svg{display:block;width:100%;height:112px}
+.ramo{stroke-dashoffset:calc(6 - var(--n));transition:stroke-dashoffset .9s ease-out}
+.f{transform:scale(0);transition:transform .6s .35s cubic-bezier(.3,1.3,.5,1)}.f.on{transform:none}
+.f.on:nth-of-type(even){transition-delay:.55s}
+.cont{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:600}
+.cont i{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ouro) var(--v),var(--linha) var(--v))}
+.ops{display:flex;flex-direction:column;gap:8px}
+.ops button{min-height:46px;padding:9px 15px;text-align:left;border-radius:12px;border:1.5px solid var(--linha);background:#fff;font-weight:600;font-size:1rem;line-height:1.25;transition:border-color .15s,background .15s}
+@media(hover:hover){.ops button:hover{border-color:var(--forte)}}.ops button.sim{background:var(--forte);border-color:var(--forte);color:#fff}
+.carta{padding:22px 20px;font-size:1.08rem;line-height:1.55;display:flex;flex-direction:column;gap:12px}
+.carta .ola{font-weight:700;font-size:1.25rem}
+.pt{display:flex;gap:6px;justify-content:center}.pt i{width:7px;height:7px;border-radius:50%;background:var(--linha)}.pt i.on{background:var(--ouro)}
+.rot{font-weight:700;color:var(--forte);font-size:.98rem}
+.frase{padding:18px 20px 22px;text-align:center}.frase svg{height:130px}.frase p{font-size:1.5rem;font-weight:700;line-height:1.24;text-wrap:balance}
+.frase small{display:block;margin-top:14px;font-size:.86rem}
+input{font:inherit;font-size:1.1rem;width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--claro);background:#fff;color:inherit}
+.zap{background:#fff;border-radius:14px;border-bottom-right-radius:3px;padding:12px 15px;font-size:.96rem;line-height:1.4;box-shadow:inset 0 0 0 1.5px var(--linha)}
+.cvv{font-size:.95rem;font-weight:600;line-height:1.4;border-radius:12px;padding:12px 15px;background:color-mix(in srgb,var(--ouro) 14%,#fff)}.cvv a{color:inherit}
+/* envelope */
+.env{flex:1;display:grid;place-items:center;min-height:200px}
+.env svg{width:100%;max-width:330px;height:auto;overflow:visible}
+.env .aba{transform-box:fill-box;transform-origin:50% 0;transition:transform .55s ease-in}
+.env .papel{transition:transform .8s .45s cubic-bezier(.2,.8,.3,1)}
+.env .selo{transition:opacity .3s,transform .3s;transform-box:fill-box;transform-origin:center}
+.abre .aba{transform:scaleY(-1)}.abre .papel{transform:translateY(-92px)}.abre .selo{opacity:0;transform:scale(1.3)}
+.env .anel{transform-box:fill-box;transform-origin:center;animation:chama 2.8s ease-out infinite}
+@keyframes chama{0%{transform:scale(1);opacity:.6}70%,to{transform:scale(1.55);opacity:0}}
+#img{position:fixed;inset:0;z-index:5;background:rgb(11 42 63/.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+#img[hidden]{display:none}#img img{max-width:100%;max-height:calc(100dvh - 190px);border-radius:8px}#img div{display:flex;gap:10px;width:100%;max-width:360px}
+#img .b{background:#fff;color:var(--tinta)!important}
+@media(max-height:620px){#app{gap:11px;padding-top:16px}h1{font-size:1.86rem}h2{font-size:1.3rem}.folha svg{height:84px}.frase svg{height:104px}.fina{display:none}.ops{gap:6px}.ops button{min-height:44px;padding:8px 14px}.env{min-height:170px}.env svg{max-width:262px}.carta{padding:18px 18px;font-size:1.03rem;line-height:1.48}}
+@media(min-width:900px){
+ #app{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:64px;row-gap:18px;padding:28px}
+ .t{grid-column:2;grid-row:2}.a{grid-column:2;grid-row:3;margin:0}.p,.env{grid-column:1;grid-row:1/5;align-self:center;width:100%}
+ h1{font-size:2.9rem}h2{font-size:1.85rem}.folha:not(.carta) svg{height:240px}.env svg{max-width:440px}.carta{font-size:1.15rem;padding:30px 32px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="img" hidden role="dialog" aria-modal="true" aria-label="Imagem da frase"></div>
+<script src="textos.js"></script>
+<script src="dono.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),N=T.perguntas.length,CALMO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// link com nome: #n=Marcos (depois do # o nome não vai para o servidor)
+const limpaNome=s=>String(s||'').replace(/[^\p{L}\p{M}'’ .-]/gu,'').replace(/\s+/g,' ').trim().slice(0,24);
+let convidado=(()=>{try{return limpaNome(new URLSearchParams(location.hash.slice(1)).get('n'))}catch(e){return ''}})();
+let R={},nome=convidado,passo='capa',vez=0;
+const op=i=>T.perguntas[i].o[R[T.perguntas[i].id]];
+const delicado=()=>(op(0)||{}).delicado;
+const respondidas=()=>{let n=0;while(n<N&&op(n))n++;return n};
+// ordem das telas; "acolhe" só existe para quem marcou luto ou momento muito difícil
+const PASSOS=()=>['capa','combinado','q0',...(delicado()?['acolhe']:[]),...T.perguntas.slice(1).map((_,i)=>'q'+(i+1)),...(convidado?[]:['nome']),'carta1','carta2','carta3','passo','frase','convite'];
+const pode=p=>p==='parar'?!!delicado():PASSOS().includes(p)&&(['capa','combinado','q0'].includes(p)||(p==='acolhe'?!!op(0):p[0]==='q'?respondidas()>=+p.slice(1):respondidas()===N));
+const poe=s=>s.split('{nome}').join(nome).split('{dono}').join(DONO.primeiro).split('{min}').join(DONO.minutos);
+const zap=m=>'https://wa.me/'+DONO.whats+'?text='+encodeURIComponent(m);
+const pele=()=>Object.entries(DONO.cores).forEach(([k,v])=>/^#[0-9a-f]{6}$/i.test(v)&&document.documentElement.style.setProperty('--'+k,v));
+
+/* ---- desenho: um ramo que cresce uma parte por resposta e floresce no fim ---- */
+const CAULE='M16 104C62 100 92 70 148 72S246 62 304 22',FOLHA='M0 0C7-13 26-15 38-1C27 11 8 11 0 0Z';
+const PONTOS=(()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('d',CAULE);const L=s.getTotalLength(),r=[];
+  for(let i=0;i<12;i++){const f=(i+.75)/12.4,a=s.getPointAtLength(L*f),b=s.getPointAtLength(L*f+1);r.push([a.x,a.y,Math.atan2(b.y-a.y,b.x-a.x)*57.3+(i%2?46:-50),.72+.2*Math.sin(i*2.1)])}return r})();
+const FLOR=[[176,60,.8],[232,50,.92],[303,24,1.12]];
+function ramo(n,flor,cor){const c=cor||{forte:'var(--forte)',claro:'var(--claro)',ouro:'var(--ouro)'},F=v=>v.toFixed(1);
+  return `<svg viewBox="0 0 330 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="ramo" d="${CAULE}" pathLength="6" stroke-dasharray="6 9" style="--n:${n||-.4}" ${cor?'stroke-dashoffset="0"':''} fill="none" stroke="${c.forte}" stroke-width="2.6" stroke-linecap="round"/>`+
+  PONTOS.map(([x,y,a,e],i)=>`<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)}) scale(${e.toFixed(2)})"><g class="f${i<n*2?' on':''}"><path d="${FOLHA}" fill="${i%3===1?c.claro:c.forte}"/><path d="M3 0L30-1" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/></g></g>`).join('')+
+  FLOR.map(([x,y,e])=>`<g transform="translate(${x} ${y}) scale(${e})"><g class="f g${flor?' on':''}">${[0,72,144,216,288].map(r=>`<ellipse cx="0" cy="-10" rx="6.6" ry="10" transform="rotate(${r})" fill="${c.ouro}" stroke="#fff" stroke-width="1.2"/>`).join('')}<circle r="4.6" fill="#fff"/></g></g>`).join('')+'</svg>'}
+// desenha como estava e, no quadro seguinte, faz crescer a parte nova
+function cresce(n,flor){const f=app.querySelector('.p.folha');if(!f)return;const vai=()=>{f.querySelector('.ramo').style.setProperty('--n',n||-.4);f.querySelectorAll('.f:not(.g)').forEach((x,i)=>x.classList.toggle('on',i<n*2));f.querySelectorAll('.g').forEach(x=>x.classList.toggle('on',!!flor))};CALMO?vai():setTimeout(vai,60)}
+const folha=(n,flor)=>`<div class="p folha">${ramo(n,flor)}</div>`;
+const ENVELOPE=`<div class="env"><svg viewBox="0 0 320 236" aria-hidden="true"><ellipse cx="160" cy="226" rx="128" ry="8" fill="var(--tinta)" opacity=".13"/>
+ <rect x="24" y="66" width="272" height="156" rx="10" fill="color-mix(in srgb,var(--forte) 78%,#000)"/>
+ <g class="papel"><rect x="42" y="78" width="236" height="136" rx="5" fill="#fff" stroke="var(--linha)"/></g>
+ <path d="M24 74L160 158L296 74V212a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10Z" fill="var(--forte)"/>
+ <path d="M27 219L132 148M293 219L188 148" stroke="#fff" stroke-opacity=".2" stroke-width="1.5" fill="none"/>
+ <path class="aba" d="M24 74a8 8 0 0 1 8-8H288a8 8 0 0 1 8 8L168 160a14 14 0 0 1-16 0Z" fill="color-mix(in srgb,var(--forte) 90%,#fff)" stroke="#fff" stroke-opacity=".22"/>
+ <g class="selo"><circle class="anel" cx="160" cy="150" r="25" fill="none" stroke="var(--ouro)" stroke-width="2"/><circle cx="160" cy="150" r="25" fill="var(--ouro)"/><circle cx="160" cy="150" r="19.5" fill="none" stroke="#fff" stroke-opacity=".6"/><path d="M151 161C156 154 163 147 170 140M157 154C150 153 148 148 149 143C155 144 158 148 157 154ZM163 147C158 143 159 138 162 135C166 138 167 143 163 147ZM161 151C166 149 171 151 174 154C169 158 164 156 161 151Z" fill="#fff" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g></svg></div>`;
+
+/* ---- telas ---- */
+const quem=(b,s)=>`<div class="quem"><img src="${esc(DONO.foto)}" alt="" width="52" height="52"><p><b>${esc(b)}</b>${s?`<span>${s}</span>`:''}</p></div>`;
+const cvv=()=>!T.cvv?'':`<p class="cvv">${esc(T.cvv).replace('188','<a href="tel:188">188</a>')}</p>`;
+const bt=(id,t,c='b')=>`<button class="${c}" id="${id}">${esc(t)}</button>`;
+const liga=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
+const seguinte=()=>{const l=PASSOS();ir(l[l.indexOf(passo)+1])};
+const cartas=()=>{const s=!!delicado(),C=T.carta;return [
+  [nome?poe(C.ola):C.olaSem,op(0).carta,op(1).carta],
+  [op(2).carta+' '+op(3).carta,op(4).carta,s?C.fecho2suave:C.fecho2],
+  [op(5).carta,s?C.fecho3suave:C.fecho3]]};
+function carta(i){app.innerHTML=folha(N,1)+`<div class="t"><article class="folha carta" tabindex="-1">${cartas()[i].filter(Boolean).map((x,k)=>`<p${!i&&!k?' class="ola"':''}>${esc(x)}</p>`).join('')}</article></div><div class="a"><div class="pt" aria-label="Parte ${i+1} de 3">${[0,1,2].map(k=>`<i${k<=i?' class="on"':''}></i>`).join('')}</div>${bt('vai',i<2?T.carta.segue:T.carta.ultimo)}</div>`;liga('vai',seguinte)}
+const TELAS={
+  capa(){app.innerHTML=`<div class="t"><h1>${esc(convidado?T.capa.tituloNome.replace('{nome}',()=>convidado):T.capa.titulo)}</h1>${quem(DONO.nome,esc(T.capa.assina))}</div>${ENVELOPE}<div class="a">${bt('vai',T.capa.botao)}<p class="mini centro">${esc(T.capa.nota)}</p></div>`;
+    const abre=()=>{const e=$('.env');if(e.classList.contains('abre'))return;e.classList.add('abre');setTimeout(seguinte,CALMO?0:1150)};liga('vai',abre);$('.env').onclick=abre},
+  combinado(){app.innerHTML=folha(0)+`<div class="t"><h2>${esc(T.combinado.titulo)}</h2><p>${esc(T.combinado.texto)}</p><p class="mini">${esc(T.combinado.sigilo)}</p></div><div class="a">${bt('vai',T.combinado.botao)}</div>`;liga('vai',seguinte)},
+  acolhe(){const k=T.acolhe[delicado()];app.innerHTML=folha(1)+`<div class="t"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p>${cvv()}</div><div class="a">${bt('vai',T.acolhe.segue)}${bt('para',T.acolhe.para,'b s')}</div>`;liga('vai',seguinte);liga('para',()=>ir('parar'))},
+  parar(){app.innerHTML=folha(1)+`<div class="t"><h2>${esc(T.parar.titulo)}</h2><p>${esc(T.parar.texto)}</p>${cvv()}</div><div class="a">${bt('vai',T.parar.volta,'b s')}</div>`;liga('vai',()=>ir('acolhe'))},
+  nome(){app.innerHTML=folha(N)+`<form class="t" id="fm"><h2>${esc(T.nome.q)}</h2><input id="nm" maxlength="24" autocomplete="given-name" aria-label="${esc(T.nome.campo)}" placeholder="${esc(T.nome.campo)}" value="${esc(nome)}"></form><div class="a"><button class="b" form="fm">${esc(T.nome.botao)}</button>${bt('pula',T.nome.pula,'tx')}</div>`;
+    $('#fm').onsubmit=e=>{e.preventDefault();const v=$('#nm').value.replace(/\s+/g,' ').trim();if(!v){$('#nm').focus();return}nome=v;seguinte()};liga('pula',()=>{nome='';seguinte()})},
+  carta1:()=>carta(0),carta2:()=>carta(1),carta3:()=>carta(2),
+  passo(){app.innerHTML=folha(N,1)+`<div class="t"><p class="rot">${esc(T.passo.rotulo)}</p><h2>${esc(op(2).passo)}</h2></div><div class="a">${bt('vai',T.passo.botao)}</div>`;liga('vai',seguinte)},
+  frase(){app.innerHTML=`<div class="p folha frase">${ramo(N,1)}<p>${esc(op(5).frase)}</p><small>${esc(DONO.nome)}, ${esc(T.capa.assina)}</small></div><div class="t centro"><p class="rot">${esc(T.frase.rotulo)}</p></div><div class="a">${bt('salva',T.frase.salvar,'b s')}${bt('vai',T.frase.botao)}</div>`;liga('vai',seguinte);liga('salva',guarda)},
+  convite(){const V=T.convite,m=poe(nome?V.zap:V.zapSem),s=delicado();app.innerHTML=`<div class="p folha fina">${ramo(N,1)}</div><div class="t"><h2>${esc(V.titulo)}</h2>${quem(DONO.nome,esc(DONO.credencial)+(DONO.sobre?'<br>'+esc(DONO.sobre):''))}<p>${esc(poe(s?V.suave:V.texto))}</p>${s?cvv():`<div><p class="mini">${esc(V.previa)}</p><p class="zap">${esc(m)}</p></div>`}</div><div class="a"><a class="b" target="_blank" rel="noopener" href="${esc(zap(m))}">${esc(V.botao)}</a>${bt('de',V.refazer,'tx')}</div>`;
+    liga('de',()=>{R={};nome=convidado;ir('capa')})}
+};
+function pergunta(){const i=+passo.slice(1),p=T.perguntas[i],ja=R[p.id];
+  app.innerHTML=folha(Math.max(0,i-1))+`<div class="t"><div class="cont"><i style="--v:${(i+1)/N*100}%"></i>${i+1} de ${N}</div><h2>${esc(p.q)}</h2></div><div class="a ops">${Object.entries(p.o).map(([k,o])=>`<button data-k="${k}"${ja===k?' class="sim" aria-pressed="true"':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  let foi;app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(foi)return;foi=1;app.querySelectorAll('.sim').forEach(x=>x.classList.remove('sim'));b.classList.add('sim');R[p.id]=b.dataset.k;cresce(i+1);setTimeout(seguinte,CALMO?60:420)});cresce(i)}
+const guardaEstado=()=>{try{sessionStorage.setItem(DONO.chave,JSON.stringify({R,nome}))}catch(e){}};
+function mostra(foca){if(!pode(passo))passo='capa';(TELAS[passo]||pergunta)();scrollTo(0,0);if(foca){const h=app.querySelector('h1,h2,article,.quem');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
+function ir(p){const eu=++vez;app.classList.add('vai');setTimeout(()=>{if(eu!==vez)return;passo=p;guardaEstado();history.pushState({p},'');mostra(1);app.classList.remove('vai')},CALMO?0:220)}
+onpopstate=e=>{vez++;$('#img').hidden=true;passo=(e.state&&e.state.p)||'capa';app.classList.remove('vai');mostra(1)};
+
+/* ---- imagem da frase (feita no aparelho) ---- */
+async function guarda(){
+  const c=document.createElement('canvas'),g=c.getContext('2d'),K=DONO.cores;c.width=1080;c.height=1350;
+  await document.fonts.ready;g.fillStyle=K.fundo;g.fillRect(0,0,1080,1350);g.shadowColor='rgba(11,42,63,.25)';g.shadowBlur=50;g.shadowOffsetY=18;g.fillStyle='#fff';g.fillRect(70,70,940,1210);g.shadowColor='transparent';
+  const mix=(h,p)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*p+255*(1-p)).toString(16).padStart(2,'0')).join('');
+  const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(ramo(N,1,{forte:K.forte,claro:mix(K.forte,.45),ouro:K.ouro}).replace('<svg ','<svg width="840" height="316" '));await im.decode();g.drawImage(im,120,190,840,316);
+  g.fillStyle=K.tinta;g.textAlign='center';let t=78,L;do{t-=2;g.font=`700 ${t}px Figtree, sans-serif`;L=[''];op(5).frase.split(' ').forEach(p=>{const x=(L.at(-1)+' '+p).trim();g.measureText(x).width>800?L.push(p):L[L.length-1]=x})}while(L.length>4);
+  L.forEach((x,i)=>g.fillText(x,540,850+(i-(L.length-1)/2)*t*1.24));g.font='500 34px Figtree, sans-serif';g.fillText(DONO.nome+', '+T.capa.assina,540,1190);
+  const u=c.toDataURL('image/png'),blob=await new Promise(r=>c.toBlob(r,'image/png')),arq=new File([blob],'minha-frase-2027.png',{type:'image/png'}),pd=navigator.canShare&&navigator.canShare({files:[arq]}),d=$('#img');
+  d.innerHTML=`<p>${esc(T.frase.segura)}</p><img alt="${esc(op(5).frase)}" src="${u}"><div>${pd?bt('env',T.frase.envia):''}${bt('fec',T.frase.fecha)}</div>`;d.hidden=false;$('#fec').focus();
+  liga('env',()=>navigator.share({files:[arq]}).catch(()=>{}));const f=()=>{d.hidden=true;const s=$('#salva');s&&s.focus()};liga('fec',f);d.onkeydown=e=>e.key==='Escape'&&f()}
+
+/* ---- começo ---- */
+function comeca(){pele();
+  if(Date.now()>new Date(DONO.fim)){const A=T.acabou;app.innerHTML=folha(N,1)+`<div class="t"><h2>${esc(A.titulo)}</h2>${quem(DONO.nome,esc(DONO.credencial))}<p>${esc(A.texto)}</p></div><div class="a"><a class="b" target="_blank" rel="noopener" href="${esc(zap(poe(A.zap)))}">${esc(A.botao)}</a></div>`;return}
+  try{const s=JSON.parse(sessionStorage.getItem(DONO.chave)||'{}');if(history.state&&history.state.p&&s.R){R=s.R;nome=convidado||s.nome||'';passo=history.state.p}}catch(e){}
+  history.replaceState({p:passo},'');mostra()}
+// prévia dentro do menu "Presentes": o formulário manda os dados enquanto a pessoa digita
+addEventListener('message',e=>{if(parent===window||e.origin!==location.origin||!e.data||!e.data.dono)return;Object.assign(DONO,e.data.dono);const c=limpaNome(e.data.convidado);if(c!==convidado){convidado=c;nome=c;if(passo==='nome')passo='carta1'}pele();if(passo==='capa'||passo==='convite')mostra()});
+comeca();
+</script>
+</body>
+</html>
