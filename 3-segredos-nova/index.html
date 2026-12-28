@@ -411,7 +411,7 @@
       <ul class="ingresso-lista">
         <li><b>Sábado, 06/03</b> · 13h às 17h · Online</li>
         <li>Para terapeutas e psicólogos</li>
-        <li class="li-bonus"><b>Bônus:</b> Minicurso Consultório Inteligente no WhatsApp</li>
+        <li class="li-bonus"><b>Bônus até 20 de fevereiro:</b> Minicurso Consultório Inteligente no WhatsApp</li>
       </ul>
       <div class="preco">
         <span class="preco-rs">R$</span><span class="preco-num">47</span>
@@ -424,8 +424,11 @@
       <p class="garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Pagamento 100% seguro<span> · 7 dias de garantia</span></p>
     </div>
     <!-- 20/12/2026: bônus separados e discretos (texto à esquerda, imagem à direita), para não tirar a atenção do preço -->
+    <!-- 27/12/2026: bônus só para quem compra até 20/02/2027; depois da data ele some sozinho da página -->
+    <style>.bonus-lista{padding-top:22px!important}.bonus-prazo{box-sizing:border-box;margin:0 0 -16px;padding:9px 12px 25px;border-radius:14px 14px 0 0;background:linear-gradient(100deg,#d9a53c,#ffe7ab 50%,#d9a53c);color:#0a1f33;font:600 1.08rem/1.25 Manrope,Arial,sans-serif;text-align:center}.bonus-prazo b{font-weight:800;color:#0a1f33}.bonus-card-wrap .bonus-card{position:relative}</style>
     <div class="bonus-lista">
       <div class="bonus-card-wrap">
+        <p class="bonus-prazo">Bônus liberado até <b>20 de fevereiro</b></p>
         <img class="bonus-card" src="bonus-kit-card.webp?v=11" width="920" height="930" alt="Bônus do ingresso: Minicurso Consultório Inteligente no WhatsApp, com 16 mensagens prontas em PDF e vídeo-tutorial passo a passo para você aprender a usar as mensagens de forma fácil. Você configura o WhatsApp Business uma vez e as mensagens cuidam do que se repete. Sobra mais tempo no consultório para se aprofundar e cuidar melhor dos seus clientes. O bônus será enviado para seu e-mail 7 dias após a compra. De R$ 97." loading="lazy">
         <p class="bonus-aviso" aria-hidden="true"><span>O bônus será enviado para seu e-mail</span><span>7 dias após a compra.</span></p>
       </div>
@@ -514,5 +517,7 @@
 <script src="sobre.js"></script>
 <script src="seta.js?v=1"></script>
 <script src="bases.js?v=1"></script>
+<script src="captura.js?v=7"></script>
+<script>if(new Date()>new Date('2027-02-20T23:59:59-03:00'))document.querySelectorAll('.li-bonus,.bonus-lista').forEach(function(x){x.remove()})</script>
 </body>
 </html>
