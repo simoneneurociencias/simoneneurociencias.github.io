@@ -77,9 +77,9 @@ const T = {
     texto: "São {min} minutos pelo WhatsApp, sem custo e sem compromisso, para você contar o que apareceu na sua página.",
     suave: "Se e quando você quiser, podemos conversar por {min} minutos pelo WhatsApp, sem custo. Não precisa ser hoje.",
     previa: "A mensagem já vai pronta:",
-    zap: "Oi, {dono}! Aqui é {nome}. Abri o presente do Janeiro Branco e quero conversar. Que dia fica bom para você?",
-    zapSem: "Oi, {dono}! Abri o presente do Janeiro Branco e quero conversar. Que dia fica bom para você?",
+    zap: "Oi, {dono}! Aqui é {nome}. Abri a carta do Janeiro Branco e gostaria de conversar.",
+    zapSem: "Oi, {dono}! Abri a carta do Janeiro Branco e gostaria de conversar.",
     botao: "Quero conversar", refazer: "Abrir de novo"
   },
-  acabou: { titulo: "Este presente foi de janeiro.", texto: "Que bom que você veio. Se quiser conversar, o meu WhatsApp continua aberto.", botao: "Chamar no WhatsApp", zap: "Oi, {dono}! Cheguei pelo presente do Janeiro Branco e quero conversar." }
+  acabou: { titulo: "Este presente foi de janeiro.", texto: "Que bom que você veio. Se quiser conversar, o meu WhatsApp continua aberto.", botao: "Chamar no WhatsApp", zap: "Oi, {dono}! Abri a carta do Janeiro Branco e gostaria de conversar." }
 };
