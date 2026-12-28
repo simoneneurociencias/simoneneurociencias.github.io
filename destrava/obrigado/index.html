@@ -209,7 +209,7 @@
   o.observe(cx);
 })();
 </script>
-<!-- 27/12/2026: bônus só para compras até 20/02/2027; a página espera até 23/02 por causa do Pix e do boleto que confirmam depois (mesma data do robô de entrega) -->
-<script>if(new Date()>new Date('2027-02-23T23:59:59-03:00'))document.querySelectorAll('.ob-bonus').forEach(function(x){x.remove()})</script>
+<!-- 28/12/2026: bônus só para os 20 primeiros inscritos; o robô de entrega diz quando acabou (com 3 dias de folga para Pix e boleto) -->
+<script>fetch('https://eduzz-entrega.simonecarneiro.workers.dev/bonus').then(function(r){return r.json()}).then(function(b){if(b.entrega===false)document.querySelectorAll('.ob-bonus').forEach(function(x){x.remove()})}).catch(function(){})</script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- Teste da caixa (27/12/2026): 7 perguntas, resultado pelos 3 segredos e convite para o webinário com o presente até a data limite.
+<!-- Teste da caixa (27/12/2026): 7 perguntas, resultado pelos 3 segredos e convite para o webinário com o presente para os 20 primeiros inscritos.
      4 perguntas do teste de referência (autorizado) e 3 da Simone, ligadas às permissões; cenas, resultado e convite são dela.
      Caminho: Reels da caixa > este teste > /3-segredos-nova/ (com captura.js) > Eduzz > obrigado > grupo.
      Conta: cada resposta com "pilar" acende um segredo. Sem peso: todos aparecem, em ordem de quantas respostas tiveram (Comece por aqui, Depois, Você já tem um bom caminho).
@@ -137,7 +137,7 @@ main.conv{padding-top:22px;margin-top:-46px;text-align:center;font-family:Manrop
 .mais .st{width:20px;height:20px;flex:none;fill:none;stroke:#deae48;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.mais a:hover .st{transform:translateX(4px)}.mais a:active{background:#0a3553}.mais a:focus-visible{outline:3px solid #f3cf73;outline-offset:-3px}
 /* movimento do convite: só com a classe .mov (o script põe quando o aparelho aceita animação); sem ela, tudo aparece parado */
 .dar .rot b{display:inline-block;margin:5px 0 0 5px;padding:4px 14px 5px;border-radius:9px;background:#0a1f33;color:#ffdf94;box-shadow:0 4px 12px rgba(10,31,51,.35)}
-.conv h2{position:relative}.dar,.anel{position:relative}.anel span{position:relative;overflow:hidden}
+.conv h2{position:relative}.dar,.anel{position:relative}.vgs:not(:empty){margin-top:38px}.vgs:not(:empty)+.dar{margin-top:0}.anel span{position:relative;overflow:hidden}
 .conv.mov>*{animation:none}.conv.mov{animation:telasobe .75s cubic-bezier(.2,.8,.2,1) both}@keyframes telasobe{from{transform:translateY(70vh);opacity:.2}to{transform:none;opacity:1}}
 /* título: entra da esquerda para a direita e uma luz passa por cima dele */
 .mov .lg{animation:escreve 1.05s .25s cubic-bezier(.45,.05,.2,1) both}@keyframes escreve{from{clip-path:inset(-10% 100% -10% 0);transform:translateX(-26px)}to{clip-path:inset(-10% -5% -10% 0);transform:none}}
@@ -175,7 +175,8 @@ a.tx{display:block;text-align:center}
 const DE=(new URLSearchParams(location.search).get('origem')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20),ORIGEM='caixa2027'+(DE?'-'+DE:'');
 const WHATS='5521978849744',PAGINA='/3-segredos-nova/',PAGAR='https://chk.eduzz.com/797ZYA480E?utm_source='+ORIGEM;
 window.CAPTURA_ORIGEM=ORIGEM; // o cadastro (nome, e-mail, WhatsApp) é o mesmo da página de vendas: captura.js abre em qualquer .js-cta
-const PRAZO=new Date('2027-02-20T23:59:59-03:00'),EVENTO=new Date('2027-03-06T17:00:00-03:00');
+let bonusAberto=true;fetch('https://eduzz-entrega.simonecarneiro.workers.dev/bonus').then(r=>r.json()).then(b=>{bonusAberto=b.aberto!==false}).catch(()=>{}); // o robô de entrega conta as compras pagas
+const EVENTO=new Date('2027-03-06T17:00:00-03:00');
 const $=s=>document.querySelector(s),app=$('#app'),tudo=$('#tudo');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const poe=(s,v)=>Object.entries(v).reduce((t,[k,x])=>t.split('{'+k+'}').join(x),s);
@@ -254,16 +255,17 @@ const TELAS={
   $('#ok').onclick=()=>ir('convite')},
  convite(){const e=T.convite,a=achados(),n={nome:R.nome},agora=new Date();
   if(agora>EVENTO){tela(`<h2>${esc(poe(e.acabou,n))}</h2><p class="txt">${esc(e.acabouTexto)}</p>${refaz()}`);return liga()}
-  const pres=agora<=PRAZO;
+  const pres=bonusAberto;
   // a página do webinário lê o nome e o resumo para já preencher a captura
   try{sessionStorage.setItem('caixa_2027',JSON.stringify({nome:R.nome,r:R,resumo:a.join(' + ')||'sem bloqueio'}))}catch(x){}
   tela(`<p class="kick">${esc(e.kicker)}</p><h2><img class="lg" src="logo.webp" width="1200" height="543" alt="Os 3 Segredos do Terapeuta de Alto Valor"></h2><p class="ass">${esc(e.assinatura)}</p>`
   +`<img class="ft" src="hero-simone.webp" width="928" height="1120" alt="Simone Carneiro"><p class="cred">${e.credencial}</p><p class="pd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>${e.data}</span></p>`
   +`<p class="fr"><b>${poe(e.texto,{nome:esc(R.nome)})}</b></p><ul class="mot">${e.itens.map(x=>`<li>${x}</li>`).join('')}</ul>`
   +`<p class="val"><b>${esc(e.preco)}</b> ${esc(e.precoTx)}</p>`
-  +(pres?`<div class="dar"><p class="rot">${e.presRot}</p><img src="bonus-card.webp" alt="${esc(e.presAlt)}" width="920" height="822"><small>${esc(e.presente)}</small></div>`:'')
+  +(pres?`<div class="vgs"></div><div class="dar"><p class="rot">${e.presRot}</p><img src="bonus-card.webp" alt="${esc(e.presAlt)}" width="920" height="822"><small>${esc(e.presente)}</small></div>`:'')
   +`<a class="anel js-cta" id="ok" href="${PAGAR}"><span>${esc(pres?e.botao:e.botaoSem)}</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v8M20 29v8M3 20h8M29 20h8M8 8l5.6 5.6M26.4 26.4L32 32M32 8l-5.6 5.6M13.6 26.4L8 32"/></svg></a><nav class="mais"><a id="det" href="${PAGINA}?origem=${ORIGEM}"><img src="simone.webp" alt="" width="46" height="46"><span>${esc(e.detalhes)}</span><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a id="zap" href="https://wa.me/${WHATS}?text=${encodeURIComponent(poe(e.zap,n))}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></i><span>${esc(e.duvida)}</span><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>`);move();
-  if(!window.capLigada){window.capLigada=1;const s=document.createElement('script');s.src=PAGINA+'captura.js?v=7';document.body.append(s)}}
+  if(!window.capLigada){window.capLigada=1;const s=document.createElement('script');s.src=PAGINA+'captura.js?v=8';document.body.append(s);const v=document.createElement('script');v.src=PAGINA+'vagas.js?v=1';v.onload=()=>vagasBonus($('.vgs'));document.body.append(v)}
+  else if(window.vagasBonus)vagasBonus($('.vgs'))}
 };
 // quem volta da página de pagamento cai no convite, com as respostas guardadas, e não no começo do teste
 const volta=()=>{try{const s=JSON.parse(sessionStorage.getItem('caixa_2027')||'{}');if(history.state&&history.state.p==='convite'&&s.r){Object.assign(R,s.r);if(pode('convite')){passo='convite';return 1}}}catch(x){}};

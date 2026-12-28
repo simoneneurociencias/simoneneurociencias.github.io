@@ -1,24 +1,23 @@
 // Também é aberta direto no convite do teste /caixa-2027/ (convite -> cadastro -> Eduzz, sem passar pela página de vendas).
-// Captura antes do checkout + prazo do presente (27/12/2026). Ligada na página oficial em 27/12/2026, com o ok da Simone.
+// Captura antes do checkout + presente para os 20 primeiros inscritos (28/12/2026; antes era até 20/02). Ligada na página oficial em 27/12/2026, com o ok da Simone.
 // Mudou este arquivo? Subir o ?v= aqui no index.html e em /caixa-2027/index.html.
-// Presente no topo da hero com cronômetro até o prazo; o botão de compra abre nome, e-mail e WhatsApp; grava na planilha e segue para a Eduzz já preenchida.
+// Presente no topo da hero; o botão de compra abre nome, e-mail e WhatsApp; grava na planilha e segue para a Eduzz já preenchida.
 (function () {
   var PASTA = ((document.currentScript || {}).src || 'captura.js').replace(/captura\.js.*$/, '');
-  var PRAZO = new Date('2027-02-20T23:59:59-03:00');
+  var URL_BONUS = 'https://eduzz-entrega.simonecarneiro.workers.dev/bonus'; // o robô de entrega conta as compras pagas
   var URL_LEADS = 'https://script.google.com/macros/s/AKfycbzOzLiS64c2E3Q0mwasd8GPw8rWm5bAvaAKuhiaiiQ-DF5IV7ZUROZSLB-RCkScIkPu/exec';
   var URL_AVISO = 'https://eduzz-entrega.simonecarneiro.workers.dev/cadastro'; // e-mail de aviso para a Simone + painel do funil
   var LOCAL = /^(localhost|127\.)/.test(location.hostname); // na prévia nada vai para a planilha
   var TX = {
-    faixa: 'Garanta seu presente: <b>Minicurso Consultório Inteligente no WhatsApp</b>', prazo: 'Só até <u>20 de fevereiro</u>',
-    bonus: '<b>Bônus até 20 de fevereiro:</b> Minicurso Consultório Inteligente no WhatsApp',
+    faixa: 'Garanta seu presente: <b>Minicurso Consultório Inteligente no WhatsApp</b>', prazo: 'Só para os <u>20 primeiros inscritos</u>',
+    bonus: '<b>Bônus para os 20 primeiros inscritos:</b> Minicurso Consultório Inteligente no WhatsApp',
     titulo: 'Garanta o seu lugar',
     texto: 'Preencha para seguir ao pagamento.',
-    presente: '<b>Bônus liberado até 20 de fevereiro</b>', presenteAlt: 'Minicurso Consultório Inteligente no WhatsApp', entrega: 'O bônus chega no seu e-mail 7 dias após a compra. ',
+    presente: '<b>Bônus para os 20 primeiros inscritos</b>', presenteAlt: 'Minicurso Consultório Inteligente no WhatsApp', entrega: 'O bônus chega no seu e-mail 7 dias após a compra. ',
     nome: 'Nome', email: 'E-mail', whats: 'WhatsApp com DDD', botao: 'Ir para o pagamento',
     dados: 'Uso os seus dados na inscrição e para falar do webinário.',
     eNome: 'Escreva o seu nome.', eEmail: 'Confira o seu e-mail.', eWhats: 'Confira o número, com DDD.'
   };
-  var vale = function () { return new Date() <= PRAZO; };
   var veio = {}, le = function () { try { veio = JSON.parse(sessionStorage.getItem('caixa_2027') || '{}') || {}; } catch (e) {} }; le();
   var origem = (window.CAPTURA_ORIGEM || new URLSearchParams(location.search).get('origem') || 'pagina').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
 
@@ -28,13 +27,8 @@
     + '#presente-topo{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:center;width:100%;flex:none;padding:11px 14px 12px;overflow:hidden;text-decoration:none;text-align:center;color:#0a1620;background:linear-gradient(120deg,#b9915b,#e6cb95 50%,#b9915b);border-bottom:1px solid #f3dfb4;box-shadow:0 8px 24px rgba(0,0,0,.45);font:500 17px/1.28 Manrope,Arial,sans-serif}'
     + '#presente-topo::before{content:"";position:absolute;inset:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,252,240,.75),transparent);animation:pt-brilho 4.5s ease-in-out infinite}@keyframes pt-brilho{0%,45%{transform:translateX(-120%)}100%{transform:translateX(420%)}}'
     + '#presente-topo>*{position:relative}#presente-topo .pt-t b{font-weight:800}#presente-topo .pt-p{display:block;font-weight:600}#presente-topo u{text-decoration:none;font-weight:800}'
-    + '#presente-topo .pt-r{display:flex;gap:7px;perspective:320px}#presente-topo .pt-c{display:block;width:58px}'
-    + '#presente-topo .pt-n{position:relative;display:block;padding:5px 0;border-radius:9px;background:linear-gradient(#13293a 50%,#0a1a27 50%);border:1px solid rgba(240,205,130,.65);box-shadow:0 4px 10px rgba(0,0,0,.4);color:#ffe3a3;font:700 23px/1.2 Manrope,Arial;font-variant-numeric:tabular-nums}'
-    + '#presente-topo .pt-n.vira{animation:pt-vira .5s cubic-bezier(.3,.7,.3,1.3)}@keyframes pt-vira{0%{transform:rotateX(-88deg)}100%{transform:none}}'
-    + '#presente-topo .pt-c small{display:block;margin-top:3px;font:700 11.5px/1 Manrope,Arial;letter-spacing:.04em;text-transform:uppercase;color:#0a1620}'
-    + '#presente-topo .pt-c:last-child .pt-n{background:linear-gradient(#c01a22 50%,#9c0f16 50%);border-color:#7d0a10;color:#fff}'
-    + '@media(max-width:899px){.hero.com-presente .hero-in{flex:1 1 0;min-height:0}.hero.com-presente .hero-foto{min-height:0!important}}@media(min-width:641px) and (max-width:899px){.hero.com-presente{height:auto!important}.hero.com-presente .hero-in{flex:1 0 auto}.hero.com-presente .hero-foto{flex:none;height:320px}}@media(min-width:900px){.hero.com-presente{height:auto!important}.hero.com-presente .logo-3s{width:min(430px,58vh)!important}.hero.com-presente .marca-kicker{margin:20px 0 6px!important}.hero.com-presente .h1-logo{margin-top:0!important}.hero.com-presente .assinatura{margin-bottom:14px}.hero.com-presente .pill-data{margin-bottom:14px}.hero.com-presente .btn-ring{margin:20px 0 28px}.hero.com-presente .hero-foto{max-height:calc(100vh - 110px)}}@media(max-width:640px){#presente-topo{gap:6px;padding:8px 10px 9px;font-size:14.5px}#presente-topo .pt-n{font-size:20px;padding:3px 0}#presente-topo .pt-c{width:54px}}'
-    + '@media(prefers-reduced-motion:reduce){#presente-topo::before,#presente-topo .pt-n.vira{animation:none}}'
+    + '@media(max-width:899px){.hero.com-presente .hero-in{flex:1 1 0;min-height:0}.hero.com-presente .hero-foto{min-height:0!important}}@media(min-width:641px) and (max-width:899px){.hero.com-presente{height:auto!important}.hero.com-presente .hero-in{flex:1 0 auto}.hero.com-presente .hero-foto{flex:none;height:320px}}@media(min-width:900px){.hero.com-presente{height:auto!important}.hero.com-presente .logo-3s{width:min(430px,58vh)!important}.hero.com-presente .marca-kicker{margin:20px 0 6px!important}.hero.com-presente .h1-logo{margin-top:0!important}.hero.com-presente .assinatura{margin-bottom:14px}.hero.com-presente .pill-data{margin-bottom:14px}.hero.com-presente .btn-ring{margin:20px 0 28px}.hero.com-presente .hero-foto{max-height:calc(100vh - 110px)}}@media(max-width:640px){#presente-topo{gap:6px;padding:8px 10px 9px;font-size:14.5px}}'
+    + '@media(prefers-reduced-motion:reduce){#presente-topo::before{animation:none}}'
     // cadastro: medidas e acabamento da janela de referência (campos escuros, borda fina, etiqueta pequena), nas cores da casa
     + '#captura{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 20px);margin:auto;padding:20px 22px 16px;box-sizing:border-box;overflow:auto;color:#f3efe6;background:#04182a;border:1px solid rgba(222,174,72,.28);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);font:400 14px/1.4 Inter,Manrope,Arial,sans-serif}'
     + '#captura::backdrop{background:rgba(0,8,14,.8);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}#captura h2{margin:0 36px 1px 0;font:400 22px/1.2 "DM Serif Display",Georgia,serif;letter-spacing:0;text-transform:none;color:#f3efe6;text-align:left}#captura p{margin:0;font-size:13.5px;line-height:1.4;text-align:left;color:rgba(243,239,230,.72)}'
@@ -50,37 +44,31 @@
   var fonte = document.createElement('link'); fonte.rel = 'stylesheet'; fonte.href = 'https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600&display=swap';
   document.head.append(fonte, css);
 
-  // presente no topo da hero, com contagem real até o prazo; tocar abre a captura; some sozinho quando acaba
+  // presente no topo da hero, tocar abre a captura; some sozinho quando os 20 se completam
   var hero = document.querySelector('.hero'), cta = document.querySelector('.js-cta');
-  if (vale() && hero && cta) {
+  if (hero && cta) {
     var fx = document.createElement('a'); fx.id = 'presente-topo'; fx.className = 'js-cta'; fx.href = cta.href;
-    fx.innerHTML = '<span class="pt-t">' + TX.faixa + ' <span class="pt-p">' + TX.prazo + '</span></span><span class="pt-r" aria-hidden="true">'
-      + ['dias', 'horas', 'min', 'seg'].map(function (n) { return '<span class="pt-c"><span class="pt-n"></span><small>' + n + '</small></span>'; }).join('') + '</span>';
+    fx.innerHTML = '<span class="pt-t">' + TX.faixa + ' <span class="pt-p">' + TX.prazo + '</span></span>';
     hero.insertBefore(fx, hero.firstChild); hero.classList.add('com-presente');
     var li = document.querySelector('.li-bonus'); if (li) li.innerHTML = TX.bonus;
-    var pecas = fx.querySelectorAll('.pt-n');
-    var anda = function () {
-      var s = Math.floor((PRAZO - new Date()) / 1000);
-      if (s < 0) { fx.remove(); hero.classList.remove('com-presente'); clearInterval(rel); return; }
-      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach(function (v, i) {
-        var x = (v < 10 ? '0' : '') + v, p = pecas[i]; if (p.textContent === x) return;
-        if (i < 2) p.nextSibling.textContent = ['dia', 'hora'][i] + (v === 1 ? '' : 's');
-        p.classList.remove('vira'); void p.offsetWidth; p.textContent = x; p.classList.add('vira'); // só vira a peça que mudou
-      });
-    };
-    var rel = setInterval(anda, 1000); anda();
   }
 
   var dl = document.createElement('dialog'); dl.id = 'captura'; dl.setAttribute('aria-labelledby', 'cap-t');
   if (!dl.showModal) return; // navegador muito antigo: o botão segue direto para a Eduzz
   var campo = function (id, rot, extra) { return '<label for="' + id + '">' + rot + '</label><input id="' + id + '" ' + extra + '><p class="err" id="e-' + id + '" role="alert"></p>'; };
   dl.innerHTML = '<form novalidate><button type="button" class="x" aria-label="Fechar">×</button><h2 id="cap-t">' + TX.titulo + '</h2><p>' + TX.texto + '</p>'
-    + (vale() ? '<div class="pre">' + TX.presente + '<img src="' + PASTA + 'bonus-faixa.webp?v=2" width="920" height="345" alt="' + TX.presenteAlt + '"></div>' : '')
+    + '<div class="pre">' + TX.presente + '<img src="' + PASTA + 'bonus-faixa.webp?v=2" width="920" height="345" alt="' + TX.presenteAlt + '"></div>'
     + campo('cap-nome', TX.nome, 'autocomplete="name" autocapitalize="words" maxlength="80"')
     + campo('cap-email', TX.email, 'type="email" autocomplete="email" inputmode="email" maxlength="120"')
     + campo('cap-whats', TX.whats, 'type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000"')
-    + '<button class="ir">' + TX.botao + '</button><p class="dados">' + (vale() ? TX.entrega : '') + TX.dados + '</p></form>';
+    + '<button class="ir">' + TX.botao + '</button><p class="dados">' + '<span class="ent">' + TX.entrega + '</span>' + TX.dados + '</p></form>';
   document.body.appendChild(dl);
+  // completou os 20: o bônus sai da página e do cadastro. Sem resposta do robô, a página fica como está
+  fetch(URL_BONUS).then(function (r) { return r.json(); }).then(function (b) {
+    if (b.aberto !== false) return;
+    document.querySelectorAll('#presente-topo,.li-bonus,.bonus-lista,#captura .pre,#captura .ent').forEach(function (x) { x.remove(); });
+    if (hero) hero.classList.remove('com-presente');
+  }).catch(function () {});
   var $ = function (id) { return document.getElementById(id); }, alvo = null, passa = false;
   ['cap-nome', 'cap-email', 'cap-whats'].forEach(function (id) { $(id).addEventListener('input', function () { this.removeAttribute('aria-invalid'); $('e-' + id).textContent = ''; }); }); // o aviso some quando a pessoa corrige
   dl.querySelector('.x').onclick = function () { dl.close(); };
