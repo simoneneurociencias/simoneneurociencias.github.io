@@ -55,12 +55,12 @@ const T = {
     }}
   ],
   acolhe: {
-    luto: { titulo: "Sinto muito pela sua perda.", texto: "Você pode seguir no seu ritmo, ou parar por aqui. O presente continua seu." },
+    luto: { titulo: "Sinto muito pela sua perda.", texto: "Você pode seguir no seu ritmo, ou parar por aqui. A carta continua sua." },
     dificil: { titulo: "Que bom que você está aqui.", texto: "Você não precisa dar conta de tudo hoje. Pode seguir no seu ritmo, ou parar por aqui." },
     segue: "Quero continuar", para: "Prefiro parar por hoje"
   },
   cvv: "", // a Simone pediu sem o telefone do CVV (27/12). Para voltar: "Se a dor apertar, ligue 188 (CVV). A ligação é gratuita e atende 24 horas."
-  parar: { titulo: "Tudo bem parar por aqui.", texto: "Esta página espera por você. Se puder, fique hoje perto de alguém de confiança.", volta: "Voltar ao presente" },
+  parar: { titulo: "Tudo bem parar por aqui.", texto: "Esta página espera por você. Se puder, fique hoje perto de alguém de confiança.", volta: "Voltar para a carta" },
   nome: { q: "Que nome eu escrevo na sua carta?", campo: "O seu primeiro nome", botao: "Ler a minha carta", pula: "Prefiro não dizer" },
   carta: {
     ola: "{nome},", olaSem: "Oi,",
@@ -81,5 +81,5 @@ const T = {
     zapSem: "Oi, {dono}! Abri a carta do Janeiro Branco e gostaria de conversar.",
     botao: "Quero conversar", refazer: "Abrir de novo"
   },
-  acabou: { titulo: "Este presente foi de janeiro.", texto: "Que bom que você veio. Se quiser conversar, o meu WhatsApp continua aberto.", botao: "Chamar no WhatsApp", zap: "Oi, {dono}! Abri a carta do Janeiro Branco e gostaria de conversar." }
+  acabou: { titulo: "Esta carta foi de janeiro.", texto: "Que bom que você veio. Se quiser conversar, o meu WhatsApp continua aberto.", botao: "Chamar no WhatsApp", zap: "Oi, {dono}! Abri a carta do Janeiro Branco e gostaria de conversar." }
 };
