@@ -1,12 +1,12 @@
 // Textos do presente do Janeiro Branco. Sem gênero, sem travessão, sem diagnóstico, sem promessa.
 // carta = trecho que entra na carta. suave = trecho usado no caminho delicado (luto ou momento muito difícil).
 const T = {
-  capa: { titulo: "Uma página em branco para você.", tituloNome: "{nome}, uma página em branco para você.", assina: "com carinho", botao: "Abrir o presente", nota: "Leva uns 3 minutos. Sem cadastro." },
+  capa: { titulo: "Uma pausa para você.", tituloNome: "{nome}, uma pausa para você.", texto: "Antes de continuar no ritmo de sempre, que tal reservar alguns minutos para se ouvir?", assina: "com carinho", botao: "Quero fazer essa pausa", nota: "São só 3 minutinhos, e suas respostas são privadas." },
   combinado: {
-    titulo: "Janeiro é uma página em branco.",
-    texto: "São 6 perguntas simples. A cada resposta, um desenho cresce na sua página. No fim, você recebe uma carta feita com o que marcou.",
-    sigilo: "As suas respostas ficam só neste aparelho. Ninguém recebe, nem eu.",
-    botao: "Começar"
+    titulo: "Este momento é seu.",
+    texto: "São 6 perguntas, uns 3 minutinhos. Responda com calma, do jeito que você está hoje. A cada resposta, um desenho cresce na tela. No fim, tem uma carta para você.",
+    sigilo: "Suas respostas são privadas: ficam só neste aparelho. Ninguém recebe, nem eu.",
+    botao: "Vamos começar"
   },
   perguntas: [
     { id: "momento", q: "Como você chega a este janeiro?", o: {

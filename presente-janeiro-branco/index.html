@@ -8,11 +8,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3f7fa">
-<title>Uma página em branco para você</title>
-<meta name="description" content="Um presente para o seu Janeiro Branco.">
-<meta property="og:title" content="Uma página em branco para você">
-<meta property="og:description" content="Um presente para o seu Janeiro Branco. Leva uns 3 minutos.">
-<meta property="og:image" content="https://lp.selfcreation.com.br/presente-janeiro-branco/og.jpg">
+<title>Uma pausa para você</title>
+<meta name="description" content="6 perguntas, 3 minutinhos e uma carta especial no final. Um momento seu.">
+<meta property="og:title" content="Uma pausa para você">
+<meta property="og:description" content="6 perguntas, 3 minutinhos e uma carta especial no final. Um momento seu.">
+<meta property="og:image" content="https://lp.selfcreation.com.br/presente-janeiro-branco/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -131,7 +131,7 @@ const cartas=()=>{const s=!!delicado(),C=T.carta;return [
   [op(5).carta,s?C.fecho3suave:C.fecho3]]};
 function carta(i){app.innerHTML=folha(N,1)+`<div class="t"><article class="folha carta" tabindex="-1">${cartas()[i].filter(Boolean).map((x,k)=>`<p${!i&&!k?' class="ola"':''}>${esc(x)}</p>`).join('')}</article></div><div class="a"><div class="pt" aria-label="Parte ${i+1} de 3">${[0,1,2].map(k=>`<i${k<=i?' class="on"':''}></i>`).join('')}</div>${bt('vai',i<2?T.carta.segue:T.carta.ultimo)}</div>`;liga('vai',seguinte)}
 const TELAS={
-  capa(){app.innerHTML=`<div class="t"><h1>${esc(convidado?T.capa.tituloNome.replace('{nome}',()=>convidado):T.capa.titulo)}</h1>${quem(DONO.nome,esc(T.capa.assina))}</div>${ENVELOPE}<div class="a">${bt('vai',T.capa.botao)}<p class="mini centro">${esc(T.capa.nota)}</p></div>`;
+  capa(){app.innerHTML=`<div class="t"><h1>${esc(convidado?T.capa.tituloNome.replace('{nome}',()=>convidado):T.capa.titulo)}</h1>${quem(DONO.nome,esc(T.capa.assina))}<p style="text-wrap:balance">${esc(T.capa.texto)}</p></div>${ENVELOPE}<div class="a">${bt('vai',T.capa.botao)}<p class="mini centro" style="text-wrap:balance">${esc(T.capa.nota)}</p></div>`;
     const abre=()=>{const e=$('.env');if(e.classList.contains('abre'))return;e.classList.add('abre');setTimeout(seguinte,CALMO?0:1150)};liga('vai',abre);$('.env').onclick=abre},
   combinado(){app.innerHTML=folha(0)+`<div class="t"><h2>${esc(T.combinado.titulo)}</h2><p>${esc(T.combinado.texto)}</p><p class="mini">${esc(T.combinado.sigilo)}</p></div><div class="a">${bt('vai',T.combinado.botao)}</div>`;liga('vai',seguinte)},
   acolhe(){const k=T.acolhe[delicado()];app.innerHTML=folha(1)+`<div class="t"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p>${cvv()}</div><div class="a">${bt('vai',T.acolhe.segue)}${bt('para',T.acolhe.para,'b s')}</div>`;liga('vai',seguinte);liga('para',()=>ir('parar'))},
